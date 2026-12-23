@@ -1,0 +1,82 @@
+[
+ {
+  "order": 1,
+  "slug": "shopmind-agent-autonomy",
+  "folder": "01-shopmind-agent-autonomy",
+  "name": "ShopMind",
+  "question": "How much should a shopping agent do alone?",
+  "headline_finding": "A customer's yes came before 90% of one agent's wrong changes.",
+  "label": "Independent case study on public data",
+  "case_study": "01-shopmind-agent-autonomy/README.md",
+  "requirements": "01-shopmind-agent-autonomy/PRD.md",
+  "decisions": "01-shopmind-agent-autonomy/DECISIONS.md",
+  "charts": [
+   "01-shopmind-agent-autonomy/charts/consistency.png",
+   "01-shopmind-agent-autonomy/charts/policy.png"
+  ]
+ },
+ {
+  "order": 2,
+  "slug": "evalpilot-release-gate",
+  "folder": "02-evalpilot-release-gate",
+  "name": "EvalPilot",
+  "question": "Is this AI assistant ready to release?",
+  "headline_finding": "A 20-question test passes a bad release 51% of the time.",
+  "label": "Independent case study on public data",
+  "case_study": "02-evalpilot-release-gate/README.md",
+  "requirements": "02-evalpilot-release-gate/PRD.md",
+  "decisions": "02-evalpilot-release-gate/DECISIONS.md",
+  "charts": [
+   "02-evalpilot-release-gate/charts/by-task.png",
+   "02-evalpilot-release-gate/charts/gate.png"
+  ]
+ },
+ {
+  "order": 3,
+  "slug": "modelrouter-ai-finops",
+  "folder": "03-modelrouter-ai-finops",
+  "name": "ModelRouter",
+  "question": "When is the expensive AI model worth it?",
+  "headline_finding": "Once one wrong answer costs more than about 1.7 cents.",
+  "label": "Independent case study on public data",
+  "case_study": "03-modelrouter-ai-finops/README.md",
+  "requirements": "03-modelrouter-ai-finops/PRD.md",
+  "decisions": "03-modelrouter-ai-finops/DECISIONS.md",
+  "charts": [
+   "03-modelrouter-ai-finops/charts/break-even.png",
+   "03-modelrouter-ai-finops/charts/routing.png"
+  ]
+ },
+ {
+  "order": 4,
+  "slug": "trustlayer-agent-security",
+  "folder": "04-trustlayer-agent-security",
+  "name": "TrustLayer",
+  "question": "How do you protect an agent and keep it useful?",
+  "headline_finding": "Limiting its tools cut successful attacks from 48% to 7%.",
+  "label": "Independent case study on public data",
+  "case_study": "04-trustlayer-agent-security/README.md",
+  "requirements": "04-trustlayer-agent-security/PRD.md",
+  "decisions": "04-trustlayer-agent-security/DECISIONS.md",
+  "charts": [
+   "04-trustlayer-agent-security/charts/approval.png",
+   "04-trustlayer-agent-security/charts/protections.png"
+  ]
+ },
+ {
+  "order": 5,
+  "slug": "retailops-reorder",
+  "folder": "05-retailops-reorder",
+  "name": "RetailOps",
+  "question": "A better forecast, or a better to-do list?",
+  "headline_finding": "A weekly list of 5% of items reaches 58% of lost units.",
+  "label": "Independent case study on public data",
+  "case_study": "05-retailops-reorder/README.md",
+  "requirements": "05-retailops-reorder/PRD.md",
+  "decisions": "05-retailops-reorder/DECISIONS.md",
+  "charts": [
+   "05-retailops-reorder/charts/queue.png",
+   "05-retailops-reorder/charts/stock-vs-loss.png"
+  ]
+ }
+]

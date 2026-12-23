@@ -1,0 +1,283 @@
+{
+ "series": 5000,
+ "stores": 10,
+ "items": 2260,
+ "test_days": [
+  "2015-11-20",
+  "2016-05-22"
+ ],
+ "holdout": {
+  "units": {
+   "abs_error_share_of_sales": 0.3191530807842796,
+   "bias_share_of_sales": -0.017730163024635325
+  },
+  "growth vs recent level": {
+   "abs_error_share_of_sales": 0.31193163942240193,
+   "bias_share_of_sales": -0.01884176308372533
+  },
+  "4-week average": {
+   "abs_error_share_of_sales": 0.3547836000550982,
+   "bias_share_of_sales": 0.06371374676402324
+  }
+ },
+ "model_chosen_on_holdout": "growth vs recent level",
+ "forecast": {
+  "Last week repeated": {
+   "abs_error_share_of_sales": 0.3799264972602163,
+   "bias_share_of_sales": -0.043027680045723646
+  },
+  "4-week average": {
+   "abs_error_share_of_sales": 0.3348415386687552,
+   "bias_share_of_sales": -0.05033947091425179
+  },
+  "Machine learning": {
+   "abs_error_share_of_sales": 0.31899083383022253,
+   "bias_share_of_sales": -0.0886973711167861
+  }
+ },
+ "frontier": {
+  "Last week repeated": [
+   {
+    "k": 0.0,
+    "lost_share": 0.16157178178489937,
+    "avg_units_held": 45868.07738095238
+   },
+   {
+    "k": 0.25,
+    "lost_share": 0.12098140226655904,
+    "avg_units_held": 52747.11904761905
+   },
+   {
+    "k": 0.5,
+    "lost_share": 0.08937923867514984,
+    "avg_units_held": 59810.34523809524
+   },
+   {
+    "k": 0.75,
+    "lost_share": 0.06537649922774279,
+    "avg_units_held": 67294.67857142857
+   },
+   {
+    "k": 1.0,
+    "lost_share": 0.04803646452383828,
+    "avg_units_held": 75241.55357142858
+   },
+   {
+    "k": 1.25,
+    "lost_share": 0.03558262516605119,
+    "avg_units_held": 83505.14880952382
+   },
+   {
+    "k": 1.5,
+    "lost_share": 0.026971798310568167,
+    "avg_units_held": 92037.75595238095
+   },
+   {
+    "k": 1.75,
+    "lost_share": 0.020981243365897375,
+    "avg_units_held": 100736.47023809524
+   },
+   {
+    "k": 2.0,
+    "lost_share": 0.01687683927515874,
+    "avg_units_held": 109607.80357142858
+   },
+   {
+    "k": 2.25,
+    "lost_share": 0.014019010875161284,
+    "avg_units_held": 118569.625
+   },
+   {
+    "k": 2.5,
+    "lost_share": 0.011962041809942097,
+    "avg_units_held": 127570.625
+   },
+   {
+    "k": 2.75,
+    "lost_share": 0.01047393711347414,
+    "avg_units_held": 136642.61904761905
+   },
+   {
+    "k": 3.0,
+    "lost_share": 0.00937355003146233,
+    "avg_units_held": 145726.81547619047
+   }
+  ],
+  "4-week average": [
+   {
+    "k": 0.0,
+    "lost_share": 0.16553794229999175,
+    "avg_units_held": 36334.75595238095
+   },
+   {
+    "k": 0.25,
+    "lost_share": 0.12794919628045331,
+    "avg_units_held": 42222.57142857143
+   },
+   {
+    "k": 0.5,
+    "lost_share": 0.09889500479879998,
+    "avg_units_held": 48457.32738095238
+   },
+   {
+    "k": 0.75,
+    "lost_share": 0.07655118825914792,
+    "avg_units_held": 55102.630952380954
+   },
+   {
+    "k": 1.0,
+    "lost_share": 0.05967593799060579,
+    "avg_units_held": 62073.47023809524
+   },
+   {
+    "k": 1.25,
+    "lost_share": 0.04682166896542957,
+    "avg_units_held": 69291.59523809524
+   },
+   {
+    "k": 1.5,
+    "lost_share": 0.037240753570497866,
+    "avg_units_held": 76692.47619047618
+   },
+   {
+    "k": 1.75,
+    "lost_share": 0.030089429292383573,
+    "avg_units_held": 84244.33333333334
+   },
+   {
+    "k": 2.0,
+    "lost_share": 0.02478532520609416,
+    "avg_units_held": 91908.41071428571
+   },
+   {
+    "k": 2.25,
+    "lost_share": 0.020788973565285924,
+    "avg_units_held": 99662.35119047618
+   },
+   {
+    "k": 2.5,
+    "lost_share": 0.017734902848135458,
+    "avg_units_held": 107463.32738095237
+   },
+   {
+    "k": 2.75,
+    "lost_share": 0.015434021267264557,
+    "avg_units_held": 115301.24404761905
+   },
+   {
+    "k": 3.0,
+    "lost_share": 0.013704387565069821,
+    "avg_units_held": 123185.625
+   }
+  ],
+  "Machine learning": [
+   {
+    "k": 0.0,
+    "lost_share": 0.17437281908841867,
+    "avg_units_held": 34499.89880952381
+   },
+   {
+    "k": 0.25,
+    "lost_share": 0.1397698165015159,
+    "avg_units_held": 39408.10119047619
+   },
+   {
+    "k": 0.5,
+    "lost_share": 0.11092537389325689,
+    "avg_units_held": 44693.19047619047
+   },
+   {
+    "k": 0.75,
+    "lost_share": 0.08730081802060624,
+    "avg_units_held": 50292.78571428572
+   },
+   {
+    "k": 1.0,
+    "lost_share": 0.06878174040716706,
+    "avg_units_held": 56198.74404761905
+   },
+   {
+    "k": 1.25,
+    "lost_share": 0.054143811454830895,
+    "avg_units_held": 62326.630952380954
+   },
+   {
+    "k": 1.5,
+    "lost_share": 0.04289920613229434,
+    "avg_units_held": 68661.1369047619
+   },
+   {
+    "k": 1.75,
+    "lost_share": 0.03446634801787315,
+    "avg_units_held": 75172.76190476191
+   },
+   {
+    "k": 2.0,
+    "lost_share": 0.02803404923378101,
+    "avg_units_held": 81822.3988095238
+   },
+   {
+    "k": 2.25,
+    "lost_share": 0.023178045013379434,
+    "avg_units_held": 88559.82142857143
+   },
+   {
+    "k": 2.5,
+    "lost_share": 0.01943434542461435,
+    "avg_units_held": 95375.57738095238
+   },
+   {
+    "k": 2.75,
+    "lost_share": 0.01650501172686883,
+    "avg_units_held": 102230.41071428571
+   },
+   {
+    "k": 3.0,
+    "lost_share": 0.01418267855667351,
+    "avg_units_held": 109123.6726190476
+   }
+  ]
+ },
+ "stock_needed_at_lost_share": {
+  "0.02": {
+   "Last week repeated": 102857.34741966706,
+   "4-week average": 101677.61690228431,
+   "Machine learning": 94345.750214599
+  },
+  "0.03": {
+   "Last week repeated": 89037.06208187243,
+   "4-week average": 84373.55270870782,
+   "Machine learning": 79790.02139566276
+  },
+  "0.05": {
+   "Last week repeated": 74341.67238586157,
+   "4-week average": 67506.85036820217,
+   "Machine learning": 64660.99463818877
+  }
+ },
+ "chosen_k": 2.0,
+ "concentration": {
+  "top_1pct_of_lines": 0.3245004959614567,
+  "top_5pct_of_lines": 0.6041944168910302,
+  "top_10pct_of_lines": 0.7519342496811676,
+  "top_20pct_of_lines": 0.8889613150063767
+ },
+ "weekly_queue_5pct": {
+  "perfect foresight": 0.9964007368570214,
+  "biggest sellers": 0.4389117188607057,
+  "ran short last week": 0.4035992631429786,
+  "sales jumped versus usual": 0.5810117613716876,
+  "random": 0.059515374805158
+ },
+ "line_weeks_with_any_loss": 0.046075,
+ "top_1pct_line_weeks_share": 0.6963298852203486,
+ "by_dept": {
+  "FOODS_1": 0.03385735793564651,
+  "FOODS_2": 0.02042080875023573,
+  "FOODS_3": 0.03279700049816901,
+  "HOBBIES_1": 0.021449353812842548,
+  "HOBBIES_2": 0.02960167714884696,
+  "HOUSEHOLD_1": 0.020997115372711178,
+  "HOUSEHOLD_2": 0.03203068715072921
+ }
+}

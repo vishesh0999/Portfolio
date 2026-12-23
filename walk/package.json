@@ -1,0 +1,8 @@
+{
+  "name": "walk",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "./build.sh studies ../public/new" },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

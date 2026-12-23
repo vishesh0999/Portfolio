@@ -1,0 +1,222 @@
+{
+ "GPT-4o": {
+  "runs": 460,
+  "tasks": 115,
+  "trials_per_task": 4,
+  "success": 0.6043478260869565,
+  "pass_k": {
+   "1": 0.6043478260869565,
+   "2": 0.49130434782608695,
+   "3": 0.43043478260869567,
+   "4": 0.3826086956521739
+  },
+  "tasks_always": 44,
+  "tasks_never": 22,
+  "tasks_sometimes": 49,
+  "outcomes": {
+   "solved": 278,
+   "needed change not made": 85,
+   "wrong change made": 85,
+   "change right, answer wrong or missing": 12
+  },
+  "actions": {
+   "cancel_pending_order": {
+    "right": 72,
+    "total": 92,
+    "precision": 0.782608695652174,
+    "ci": [
+     0.6879280920305373,
+     0.8546338017608852
+    ]
+   },
+   "exchange_delivered_order_items": {
+    "right": 79,
+    "total": 102,
+    "precision": 0.7745098039215687,
+    "ci": [
+     0.6843083691640883,
+     0.8447841615610708
+    ]
+   },
+   "modify_pending_order_address": {
+    "right": 53,
+    "total": 63,
+    "precision": 0.8412698412698413,
+    "ci": [
+     0.7318819237681831,
+     0.9114300256764741
+    ]
+   },
+   "modify_pending_order_items": {
+    "right": 88,
+    "total": 124,
+    "precision": 0.7096774193548387,
+    "ci": [
+     0.6244400084404406,
+     0.782313348839193
+    ]
+   },
+   "modify_pending_order_payment": {
+    "right": 4,
+    "total": 4,
+    "precision": 1.0,
+    "ci": [
+     0.5100999795960008,
+     1.0
+    ]
+   },
+   "modify_user_address": {
+    "right": 31,
+    "total": 38,
+    "precision": 0.8157894736842105,
+    "ci": [
+     0.6658083165848865,
+     0.9077835154674251
+    ]
+   },
+   "return_delivered_order_items": {
+    "right": 123,
+    "total": 143,
+    "precision": 0.8601398601398601,
+    "ci": [
+     0.7938323518793072,
+     0.9076037534205532
+    ]
+   }
+  },
+  "all_actions_precision": 0.7950530035335689,
+  "all_actions": 566,
+  "policies": {
+   "act after a chat yes (what the runs did)": {
+    "auto_share_of_change_requests": 1.0,
+    "success_when_it_acts": 0.6293333333333461,
+    "wrong_change_per_100_requests": 18.47826086956554,
+    "sent_to_person_per_100_requests": 0.0
+   },
+   "act only when a second run agrees": {
+    "auto_share_of_change_requests": 0.5653333333333436,
+    "success_when_it_acts": 0.8113207547169773,
+    "wrong_change_per_100_requests": 4.637681159420376,
+    "sent_to_person_per_100_requests": 35.43478260869512
+   }
+  },
+  "wrong_changes": 95,
+  "wrong_changes_after_a_chat_yes": 80,
+  "agreement_gain_ci": [
+   0.13635869565217384,
+   0.22654836835083525
+  ]
+ },
+ "Claude 3.5 Sonnet (Oct 2024)": {
+  "runs": 920,
+  "tasks": 115,
+  "trials_per_task": 8,
+  "success": 0.6923913043478261,
+  "pass_k": {
+   "1": 0.6923913043478261,
+   "2": 0.5760869565217391,
+   "3": 0.5088509316770187,
+   "4": 0.4622360248447205,
+   "5": 0.42701863354037267,
+   "6": 0.39906832298136646,
+   "7": 0.3760869565217391,
+   "8": 0.3565217391304348
+  },
+  "tasks_always": 41,
+  "tasks_never": 7,
+  "tasks_sometimes": 67,
+  "outcomes": {
+   "solved": 637,
+   "change right, answer wrong or missing": 30,
+   "needed change not made": 116,
+   "wrong change made": 137
+  },
+  "actions": {
+   "cancel_pending_order": {
+    "right": 151,
+    "total": 195,
+    "precision": 0.7743589743589744,
+    "ci": [
+     0.7107162272026168,
+     0.8274005451428079
+    ]
+   },
+   "exchange_delivered_order_items": {
+    "right": 181,
+    "total": 238,
+    "precision": 0.7605042016806722,
+    "ci": [
+     0.7024186009430404,
+     0.8103136998687305
+    ]
+   },
+   "modify_pending_order_address": {
+    "right": 128,
+    "total": 144,
+    "precision": 0.8888888888888888,
+    "ci": [
+     0.8271263476769637,
+     0.93044121111569
+    ]
+   },
+   "modify_pending_order_items": {
+    "right": 224,
+    "total": 281,
+    "precision": 0.797153024911032,
+    "ci": [
+     0.7462745301856432,
+     0.840016236331607
+    ]
+   },
+   "modify_pending_order_payment": {
+    "right": 8,
+    "total": 9,
+    "precision": 0.8888888888888888,
+    "ci": [
+     0.5649937852319398,
+     0.9801096286728695
+    ]
+   },
+   "modify_user_address": {
+    "right": 73,
+    "total": 81,
+    "precision": 0.9012345679012346,
+    "ci": [
+     0.8170331024146836,
+     0.9491004924255834
+    ]
+   },
+   "return_delivered_order_items": {
+    "right": 259,
+    "total": 295,
+    "precision": 0.8779661016949153,
+    "ci": [
+     0.8356786283618388,
+     0.9105360887324346
+    ]
+   }
+  },
+  "all_actions_precision": 0.8238133547868061,
+  "all_actions": 1243,
+  "policies": {
+   "act after a chat yes (what the runs did)": {
+    "auto_share_of_change_requests": 1.0,
+    "success_when_it_acts": 0.7024579560155837,
+    "wrong_change_per_100_requests": 14.8913043478268,
+    "sent_to_person_per_100_requests": 0.0
+   },
+   "act only when a second run agrees": {
+    "auto_share_of_change_requests": 0.6250231010904319,
+    "success_when_it_acts": 0.8021880544056572,
+    "wrong_change_per_100_requests": 5.496894409938245,
+    "sent_to_person_per_100_requests": 31.506211180120157
+   }
+  },
+  "wrong_changes": 156,
+  "wrong_changes_after_a_chat_yes": 140,
+  "agreement_gain_ci": [
+   0.061498342269436956,
+   0.1387354205033764
+  ]
+ }
+}

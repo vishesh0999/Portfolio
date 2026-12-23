@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" class="page"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EvalPilot: Is this AI assistant ready to release?</title><meta name="description" content="A 20-question test passes a bad release 51% of the time. My release gate judges each task on its own and looks at the worst likely error rate."><meta name="robots" content="noindex"><meta property="og:title" content="EvalPilot: Is this AI assistant ready to release?"><meta property="og:description" content="A 20-question test passes a bad release 51% of the time. My release gate judges each task on its own and looks at the worst likely error rate."><meta property="og:type" content="website"><meta property="og:url" content="https://visheshprajapati.com/new/work/evalpilot/"><meta property="og:image" content="https://visheshprajapati.com/new/assets/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://visheshprajapati.com/new/work/evalpilot/">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="preload" href="../../assets/cabinet.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/general.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/app.css?v=2f8c7de4">
+<script>document.documentElement.classList.add('js')</script><script type="module" src="../../assets/main.js?v=2f8c7de4"></script></head><body data-theme="night"><a class="home" href="../../">Vishesh Prajapati</a><main><article class="sheet" data-study="evalpilot"><header><p class="over">EvalPilot</p><h1>Is this AI assistant ready to release?</h1><p class="note">Independent case study on public data. Not work for an employer, and not a launched product.</p></header>
+<nav class="tabs" aria-label="Documents"><a href="#case" aria-current=true>Case study</a><a href="#requirements">Requirements</a><a href="#decisions">Decisions</a></nav>
+<section class="doc" id="case"><h2 class="dt">Case study</h2><p><strong>Decision:</strong> release question answering first, hold the feature that writes descriptions from data, and pass a release only when the worst likely error rate is under the limit.</p><div class="try" data-try="1"></div>
+<h2>The problem</h2>
+<p>Teams often approve an AI assistant after trying a few dozen questions. That leaves two gaps: a small test can pass by luck, and one average score can hide a feature that is not ready.</p>
+<p>Employers now ask product managers for this skill. In <a rel="noopener" href="https://theaiproductmanagerblueprint.com/ai-product-manager-hiring-report-2026/">one study of 2,448 AI product manager ads</a> from September 2026, about one in five named evaluation.</p>
+<h2>What I did</h2>
+<p>I used <a rel="noopener" href="https://github.com/ParticleMedia/RAGTruth">RAGTruth</a>: 17,790 answers from six AI models, each checked by people who marked every claim the source text did not support. After removing refusals and cut-off answers I had 17,617.</p>
+<p>I measured error rates by task, simulated thousands of release tests of different sizes, and trained a low-cost checker that flags risky answers without calling another AI model.</p>
+<h2>What I found</h2>
+<p><strong>1. The average hides the problem.</strong> GPT-4 made an unsupported claim in 13.8% of answers overall. By task it was 4.4% for questions, 7.8% for summaries and 28.1% for descriptions written from business data.</p>
+<figure class="chart"><figcaption><b>One average hides three different products</b><span>Answers with at least one unsupported claim</span></figcaption><p class="keys"><span class="k0">GPT-4</span><span class="k1">GPT-3.5 Turbo</span></p><div class="brow"><span class="bn">Answer a question</span><span class="bs"><span class="bl"><i class="c0" style="width:15.6%"></i><em>4.4%</em></span><span class="bl"><i class="c1" style="width:28.7%"></i><em>8.1%</em></span></span></div><div class="brow"><span class="bn">Summarise a page</span><span class="bs"><span class="bl"><i class="c0" style="width:28.0%"></i><em>7.8%</em></span><span class="bl"><i class="c1" style="width:20.4%"></i><em>5.7%</em></span></span></div><div class="brow"><span class="bn">Describe a business from its data</span><span class="bs"><span class="bl"><i class="c0" style="width:100.0%"></i><em>28.1%</em></span><span class="bl"><i class="c1" style="width:93.8%"></i><em>26.3%</em></span></span></div></figure>
+<p><strong>2. The bigger model was not better everywhere.</strong> GPT-4 beat GPT-3.5 on questions (4.4% against 8.1%). On the other two tasks the ranges overlap, so this data shows no clear winner.</p>
+<p><strong>3. Small tests pass bad releases.</strong> An assistant wrong 8.1% of the time should fail a 5% limit. With 20 test questions it passed 51% of the time. When I required the top of the 95% range to be under the limit, it almost never passed.</p>
+<figure class="chart"><figcaption><b>A 20-question test passes a bad release half the time</b><span>Chance that an assistant wrong 8.1% of the time passes a 5% limit</span></figcaption><p class="keys"><span class="k0">Pass only if the worst likely rate is under the limit</span><span class="k1">Pass if the score is under the limit</span></p><div class="plot"><span class="yt" style="top:100.0%">0%</span><span class="yt" style="top:66.7%">20%</span><span class="yt" style="top:33.3%">40%</span><span class="yt" style="top:0.0%">60%</span><span class="xt" style="left:0.0%">20</span><span class="xt" style="left:25.0%">50</span><span class="xt" style="left:50.0%">100</span><span class="xt" style="left:75.0%">200</span><span class="xt" style="left:100.0%">400</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="grid" d="M0 100.00H100"/><path class="grid" d="M0 66.67H100"/><path class="grid" d="M0 33.33H100"/><path class="grid" d="M0 0.00H100"/><path class="l1" d="M0.00 15.25L25.00 64.08L50.00 71.92L75.00 87.38L100.00 98.38"/><path class="l0" d="M0.00 100.00L25.00 100.00L50.00 99.96L75.00 100.00L100.00 100.00"/></svg></div><p class="xl">Answers checked before release</p></figure>
+<p><strong>4. A strict gate needs a real margin.</strong> A model that is truly wrong 2% of the time needs about 203 checked answers to prove it is under 5%. At 3% it needs about 457. GPT-4 at 4.4% is so close to the limit that even 400 answers prove it only 7% of the time.</p>
+<p><strong>5. A low-cost checker helps, but not everywhere.</strong> Sending the riskiest 27% of answers to a person caught 57% of the bad ones. Unsupported answers reaching users fell from 35% to 15% across all six models. For descriptions from data, 42% would still be bad, so review cannot rescue that feature.</p>
+<h2>What I would build</h2>
+<p>A release page with one row per task: answers checked, errors found, likely range, and one of three results: <strong>Release</strong>, <strong>Hold</strong>, or <strong>Not enough tests</strong>. It never shows a single blended score.</p>
+<h2>Limits</h2>
+<ul>
+<li>The models are from 2023. Use the method, not the rates.</li>
+<li>I count any unsupported claim, including small ones. Many products would weigh serious errors more.</li>
+<li>The checker learned from the same six models. A new model needs fresh labels.</li>
+<li>The source pages are news, reviews and web passages, not company documents.</li>
+</ul></section><section class="doc" id="requirements" data-later><h2 class="dt">Requirements</h2><p>Targets below are proposals to be tested, not results.</p>
+<h2>Problem and user</h2>
+<p>A product manager must decide whether an AI feature can go live. Today the evidence is a demo and a spreadsheet with one average.</p>
+<p><strong>Main user:</strong> the product manager who signs the release. <strong>Second user:</strong> the reviewer who labels answers.</p>
+<h2>Goals</h2>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Measure</th>
+<th>First target</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="
+
+Goal">Stop bad releases</td><td data-l="Measure">Releases later found over the error limit</td><td data-l="First target">Under 1 in 20</td></tr>
+<tr><td data-l="
+
+Goal">Keep decisions quick</td><td data-l="Measure">Time from test set to decision</td><td data-l="First target">2 working days</td></tr>
+<tr><td data-l="
+
+Goal">Spend review time well</td><td data-l="Measure">Share of bad answers caught in the riskiest quarter</td><td data-l="First target">55% or more (it was 57% at 27% reviewed in the test)</td></tr>
+</tbody>
+</table>
+<p><strong>Not in the first release:</strong> automatic fixes, rating tone or style, choosing a model for the team.</p>
+<h2>Requirements</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>The product must</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="
+
+#">1</td><td data-l="The product must">Require a limit for each task before testing starts</td><td data-l="Done when">The limit is locked once results are visible</td></tr>
+<tr><td data-l="
+
+#">2</td><td data-l="The product must">Report every task separately</td><td data-l="Done when">No blended score appears anywhere</td></tr>
+<tr><td data-l="
+
+#">3</td><td data-l="The product must">Decide on the top of the 95% range</td><td data-l="Done when">1 error in 20 shows "Not enough tests", not "Release"</td></tr>
+<tr><td data-l="
+
+#">4</td><td data-l="The product must">Say how many more answers are needed</td><td data-l="Done when">The number updates as results arrive</td></tr>
+<tr><td data-l="
+
+#">5</td><td data-l="The product must">Rank answers by risk for review</td><td data-l="Done when">Reviewers see the unsupported words highlighted</td></tr>
+<tr><td data-l="
+
+#">6</td><td data-l="The product must">Keep a hidden test set</td><td data-l="Done when">Prompt authors cannot open it</td></tr>
+<tr><td data-l="
+
+#">7</td><td data-l="The product must">Re-run on any model, prompt or document change</td><td data-l="Done when">A change with no re-run blocks the release</td></tr>
+<tr><td data-l="
+
+#">8</td><td data-l="The product must">Check the reviewers</td><td data-l="Done when">10% of answers get two reviewers; their agreement is shown</td></tr>
+</tbody>
+</table>
+<h2>How it behaves</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="
+
+Situation">Top of range under the limit</td><td data-l="What it does"><strong>Release</strong>, with the evidence saved</td></tr>
+<tr><td data-l="
+
+Situation">Bottom of range over the limit</td><td data-l="What it does"><strong>Hold</strong>, with the five most common error types</td></tr>
+<tr><td data-l="
+
+Situation">Limit falls inside the range</td><td data-l="What it does"><strong>Not enough tests</strong>, and how many more to run</td></tr>
+<tr><td data-l="
+
+Situation">One task fails, others pass</td><td data-l="What it does">Releases only the passing tasks</td></tr>
+<tr><td data-l="
+
+Situation">Reviewers disagree often</td><td data-l="What it does">Pauses the decision and asks for a clearer rule</td></tr>
+<tr><td data-l="
+
+Situation">Errors rise after launch</td><td data-l="What it does">Alerts the owner and suggests returning to the last version</td></tr>
+</tbody>
+</table>
+<h2>Release plan</h2>
+<ol>
+<li>Use it beside the current process on two past releases with known outcomes.</li>
+<li>Make it required for question answering only.</li>
+<li>Add the risk checker once 500 local answers are labelled.</li>
+</ol>
+<p><strong>Stop rule:</strong> if the gate passes a release that later breaks its limit twice in a quarter, return to full human review and rework the test set.</p>
+<h2>Risks</h2>
+<ul>
+<li><strong>Teams tune to the test.</strong> Rotate a third of the hidden set each quarter.</li>
+<li><strong>The limit is arbitrary.</strong> Set it from the cost of one wrong answer, agreed with the business owner.</li>
+<li><strong>Labels are slow.</strong> The checker chooses what to label first, but a random sample is always kept for the score.</li>
+</ul></section><section class="doc" id="decisions" data-later><h2 class="dt">Decisions</h2><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choice and evidence</th>
+<th>What would change it</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="
+
+Decision">What to release</td><td data-l="Options">Everything; nothing; by task</td><td data-l="Choice and evidence">By task. 4.4% and 28.1% are not the same product</td><td data-l="What would change it">If users cannot tell the features apart</td></tr>
+<tr><td data-l="
+
+Decision">Pass rule</td><td data-l="Options">Score under limit; top of range under limit</td><td data-l="Choice and evidence">Top of range. At 20 tests a bad release passed 51% against 0%</td><td data-l="What would change it">If releases can be reversed in minutes at no cost</td></tr>
+<tr><td data-l="
+
+Decision">Which model</td><td data-l="Options">GPT-4 for all; mix</td><td data-l="Choice and evidence">GPT-4 for questions only. On the other tasks the ranges overlap</td><td data-l="What would change it">Fresh data on current models</td></tr>
+<tr><td data-l="
+
+Decision">Checker</td><td data-l="Options">Another AI model as judge; simple text signals</td><td data-l="Choice and evidence">Simple signals first. It ranks a bad answer above a good one 84% of the time and can be explained</td><td data-l="What would change it">If an AI judge is clearly better on local labels</td></tr>
+<tr><td data-l="
+
+Decision">Use of the checker</td><td data-l="Options">Block answers; send to review</td><td data-l="Choice and evidence">Review. 25% of flagged answers were fine, too many to block</td><td data-l="What would change it">If that false alarm rate falls under 5%</td></tr>
+</tbody>
+</table>
+<h2>What this does not settle</h2>
+<p>GPT-4's 4.4% on questions is under 5%, but with 961 answers its range reaches 5.9%. By my own rule it is <strong>not enough tests</strong>. "Question answering first" means first in line, not already passed.</p></section><footer><p class="files">Check the work: <a href="analysis.py">analysis code</a>, <a href="results.json">all results</a></p><a class="next" data-open href="../modelrouter/"><span>Next study</span>When is the expensive AI model worth it?</a></footer></article></main></body></html>

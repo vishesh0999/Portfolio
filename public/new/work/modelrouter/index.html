@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" class="page"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ModelRouter: When is the expensive AI model worth it?</title><meta name="description" content="Once one wrong answer costs more than about 1.7 cents, at the prices in the study. Below that, a simple table by topic routes as well as a trained model."><meta name="robots" content="noindex"><meta property="og:title" content="ModelRouter: When is the expensive AI model worth it?"><meta property="og:description" content="Once one wrong answer costs more than about 1.7 cents, at the prices in the study. Below that, a simple table by topic routes as well as a trained model."><meta property="og:type" content="website"><meta property="og:url" content="https://visheshprajapati.com/new/work/modelrouter/"><meta property="og:image" content="https://visheshprajapati.com/new/assets/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://visheshprajapati.com/new/work/modelrouter/">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="preload" href="../../assets/cabinet.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/general.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/app.css?v=2f8c7de4">
+<script>document.documentElement.classList.add('js')</script><script type="module" src="../../assets/main.js?v=2f8c7de4"></script></head><body data-theme="night"><a class="home" href="../../">Vishesh Prajapati</a><main><article class="sheet" data-study="modelrouter"><header><p class="over">ModelRouter</p><h1>When is the expensive AI model worth it?</h1><p class="note">Independent case study on public data. Not work for an employer, and not a launched product.</p></header>
+<nav class="tabs" aria-label="Documents"><a href="#case" aria-current=true>Case study</a><a href="#requirements">Requirements</a><a href="#decisions">Decisions</a></nav>
+<section class="doc" id="case"><h2 class="dt">Case study</h2><p><strong>Decision:</strong> route by the cost of a mistake, not by the price of the model. Start with a simple table of topics, and send everything important to the strong model.</p><div class="try" data-try="2"></div>
+<h2>The problem</h2>
+<p>AI spending is now a management problem: in the FinOps Foundation's <a rel="noopener" href="https://data.finops.org/">2026 survey</a> of 1,192 respondents, 98% said they manage it. A common answer is routing: send easy questions to a cheap model and hard ones to an expensive one. I wanted to know when that really saves money.</p>
+<h2>What I did</h2>
+<p>I used the public test files from <a rel="noopener" href="https://github.com/lm-sys/RouteLLM">RouteLLM</a>, where GPT-4 Turbo and the much cheaper Mixtral 8x7B answered the same 15,091 questions (13,772 exam questions and 1,319 maths problems) after one repair described below. I built two routers, tested them only on questions they had not seen, and added the cost of being wrong.</p>
+<h2>What I found</h2>
+<p><strong>1. The strong model is better, but not always needed.</strong> On exam questions it scored 82% against 69%. On 64% of questions both were right.</p>
+<p><strong>2. A lookup table matched a trained router.</strong> Sending half the questions to the strong model at random gives 75.4%. A trained text router gives 78.2%, and a plain table of average gain by subject gives 78.2%. Perfect routing would give 86.9%, so both leave plenty on the table.</p>
+<figure class="chart"><figcaption><b>A lookup table routes as well as a trained router</b><span>Correct answers, 13,772 exam questions</span></figcaption><p class="keys"><span class="k0">Simple subject table</span><span class="k1">Trained text router</span><span class="k2">Random split</span></p><div class="plot"><span class="yt" style="top:87.5%">70%</span><span class="yt" style="top:56.2%">75%</span><span class="yt" style="top:25.0%">80%</span><span class="xt" style="left:0.0%">0%</span><span class="xt" style="left:25.0%">25%</span><span class="xt" style="left:50.0%">50%</span><span class="xt" style="left:75.0%">75%</span><span class="xt" style="left:100.0%">100%</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="grid" d="M0 87.50H100"/><path class="grid" d="M0 56.25H100"/><path class="grid" d="M0 25.00H100"/><path class="l2" d="M0.00 95.05L5.00 90.89L10.00 86.73L15.00 82.57L20.00 78.41L25.00 74.26L30.00 70.10L35.00 65.94L40.00 61.78L45.00 57.62L50.00 53.46L55.00 49.30L60.00 45.14L65.00 40.98L70.00 36.82L75.00 32.66L80.00 28.50L85.00 24.34L90.00 20.18L95.00 16.03L100.00 11.87"/><path class="l1" d="M0.00 95.05L5.00 82.75L10.00 75.76L15.00 68.82L20.00 63.06L25.00 57.52L30.00 53.03L35.00 48.90L40.00 43.63L45.00 39.41L50.00 36.33L55.00 32.74L60.00 29.52L65.00 26.52L70.00 23.80L75.00 21.17L80.00 17.86L85.00 15.91L90.00 13.73L95.00 12.27L100.00 11.87"/><path class="l0" d="M0.00 95.05L5.00 83.57L10.00 74.68L15.00 68.41L20.00 61.97L25.00 57.16L30.00 52.26L35.00 48.54L40.00 43.91L45.00 40.46L50.00 36.51L55.00 32.92L60.00 29.84L65.00 27.48L70.00 25.21L75.00 23.67L80.00 21.08L85.00 18.27L90.00 15.18L95.00 12.86L100.00 11.87"/></svg></div><p class="xl">Share of questions sent to the expensive model</p></figure>
+<p><strong>3. The break-even is under two cents.</strong> The strong model cost about 115 times more per maths answer (0.37 cents against 0.003). Even so, if one wrong answer costs the business more than 1.7 cents, using it for everything beats using the cheap model for everything.</p>
+<p><strong>4. Routing has a narrow sweet spot.</strong> With mistakes at 1 cent, send almost everything to the cheap model. At 2 cents, send about 70% to the strong one. At 5 cents, send about 95%.</p>
+<figure class="chart"><figcaption><b>Once a mistake costs a few cents, routing saves almost nothing</b><span>Cheapest share to send to the expensive model, by cost of one wrong answer</span></figcaption><div class="brow"><span class="bn">Free</span><span class="bs"><span class="bl"><i class="c0" style="width:0.4%"></i><em>0%</em></span></span></div><div class="brow"><span class="bn">½ cent</span><span class="bs"><span class="bl"><i class="c0" style="width:0.4%"></i><em>0%</em></span></span></div><div class="brow"><span class="bn">1 cent</span><span class="bs"><span class="bl"><i class="c0" style="width:5.0%"></i><em>5%</em></span></span></div><div class="brow"><span class="bn">2 cents</span><span class="bs"><span class="bl"><i class="c0" style="width:70.0%"></i><em>70%</em></span></span></div><div class="brow"><span class="bn">5 cents</span><span class="bs"><span class="bl"><i class="c0" style="width:95.0%"></i><em>95%</em></span></span></div><div class="brow"><span class="bn">10 cents</span><span class="bs"><span class="bl"><i class="c0" style="width:95.0%"></i><em>95%</em></span></span></div><div class="brow"><span class="bn">25 cents</span><span class="bs"><span class="bl"><i class="c0" style="width:95.0%"></i><em>95%</em></span></span></div><div class="brow"><span class="bn">$1</span><span class="bs"><span class="bl"><i class="c0" style="width:95.0%"></i><em>95%</em></span></span></div><div class="brow"><span class="bn">$5</span><span class="bs"><span class="bl"><i class="c0" style="width:95.0%"></i><em>95%</em></span></span></div></figure>
+<h2>The data problem I found</h2>
+<p>In one subject, high school mathematics, GPT-4 Turbo scored 3%. These are four-choice questions, so guessing scores about 25%. A result that far below guessing points to a scoring fault, not a weak model. I left those 270 questions out. With them in, GPT-4 Turbo's average drops from 82.1% to 80.6%, and a router would wrongly learn to avoid it for maths.</p>
+<h2>What I would build</h2>
+<p>A routing table that a product manager can read and edit: one row per type of request, with the cost of a mistake, the model used, and a small random sample always sent to both models to check that the table is still right.</p>
+<h2>Limits</h2>
+<ul>
+<li>Prices are the ones in the <a rel="noopener" href="https://arxiv.org/html/2406.18665v4">RouteLLM paper</a>: $10 and $30 per million tokens in and out for GPT-4 Turbo, $0.24 for Mixtral. They are old. Change them at the top of the money section in the code.</li>
+<li>Token counts for the maths problems are estimated at four characters each.</li>
+<li>Exam questions have one right answer. Support and shopping questions often do not.</li>
+<li>Speed, outages and the running cost of a router are not included.</li>
+</ul></section><section class="doc" id="requirements" data-later><h2 class="dt">Requirements</h2><p>Targets below are proposals to be tested, not results.</p>
+<h2>Problem and user</h2>
+<p>Finance sees the AI bill grow. Product teams choose the biggest model to be safe. Nobody can say what a correct answer costs.</p>
+<p><strong>Main user:</strong> the product manager who owns an AI feature. <strong>Second user:</strong> the finance partner who owns the budget.</p>
+<h2>Goals</h2>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Measure</th>
+<th>First target</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="
+
+Goal">Spend less for the same result</td><td data-l="Measure">Total cost per correct answer, including fixing mistakes</td><td data-l="First target">20% lower than using the strong model for everything, on low-risk requests</td></tr>
+<tr><td data-l="
+
+Goal">No hidden quality loss</td><td data-l="Measure">Accuracy gap to the strong model, by request type</td><td data-l="First target">2 points or less</td></tr>
+<tr><td data-l="
+
+Goal">Clear ownership</td><td data-l="Measure">AI spend linked to a feature and an owner</td><td data-l="First target">95%</td></tr>
+</tbody>
+</table>
+<p><strong>Not in the first release:</strong> choosing between more than two models, training our own model, billing other teams.</p>
+<h2>Requirements</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>The product must</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="
+
+#">1</td><td data-l="The product must">Store a cost of mistake for each request type</td><td data-l="Done when">No type can be routed without one</td></tr>
+<tr><td data-l="
+
+#">2</td><td data-l="The product must">Route from a readable table</td><td data-l="Done when">A product manager can change a row and see the expected effect first</td></tr>
+<tr><td data-l="
+
+#">3</td><td data-l="The product must">Send unknown request types to the strong model</td><td data-l="Done when">New types never go to the cheap model by default</td></tr>
+<tr><td data-l="
+
+#">4</td><td data-l="The product must">Send 2% of traffic to both models</td><td data-l="Done when">Accuracy by type updates every week</td></tr>
+<tr><td data-l="
+
+#">5</td><td data-l="The product must">Report cost per correct answer</td><td data-l="Done when">Shown next to cost per call, by feature</td></tr>
+<tr><td data-l="
+
+#">6</td><td data-l="The product must">Flag impossible scores</td><td data-l="Done when">Any type scoring below guessing is held for a data check</td></tr>
+<tr><td data-l="
+
+#">7</td><td data-l="The product must">Fall back when a model fails</td><td data-l="Done when">The other model answers, and the switch is logged</td></tr>
+</tbody>
+</table>
+<h2>How it behaves</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="
+
+Situation">Low cost of mistake, small quality gap</td><td data-l="What it does">Cheap model</td></tr>
+<tr><td data-l="
+
+Situation">High cost of mistake</td><td data-l="What it does">Strong model, whatever the price</td></tr>
+<tr><td data-l="
+
+Situation">Unknown request type</td><td data-l="What it does">Strong model, and adds the type to a list to review</td></tr>
+<tr><td data-l="
+
+Situation">Cheap model drops more than 2 points</td><td data-l="What it does">That row moves to the strong model and the owner is told</td></tr>
+<tr><td data-l="
+
+Situation">Budget is nearly used</td><td data-l="What it does">Tells the owner; never lowers quality without approval</td></tr>
+<tr><td data-l="
+
+Situation">Prices change</td><td data-l="What it does">Recalculates and proposes new rows, does not apply them alone</td></tr>
+</tbody>
+</table>
+<h2>Release plan</h2>
+<ol>
+<li><strong>Measure only:</strong> two weeks of cost and cost of mistakes by type.</li>
+<li><strong>Shadow:</strong> both models answer 2% of traffic; people grade the differences.</li>
+<li><strong>Route two low-risk types.</strong> Compare cost per correct answer with a control group.</li>
+<li><strong>Add types one at a time.</strong></li>
+</ol>
+<p><strong>Stop rule:</strong> if a routed type costs more per correct answer than the strong model for two weeks, move it back.</p>
+<h2>Risks</h2>
+<ul>
+<li><strong>The cost of a mistake is a guess.</strong> Agree a low and a high figure; route only if both give the same answer.</li>
+<li><strong>Savings look good while complaints rise.</strong> Report both on one page.</li>
+<li><strong>Work to maintain it exceeds the saving.</strong> Skip routing if the monthly saving is below one day of team time.</li>
+</ul></section><section class="doc" id="decisions" data-later><h2 class="dt">Decisions</h2><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choice and evidence</th>
+<th>What would change it</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-l="
+
+Decision">Main measure</td><td data-l="Options">Cost per call; cost per correct answer</td><td data-l="Choice and evidence">Per correct answer, with the cost of fixing. The answer flips at 1.7 cents per mistake</td><td data-l="What would change it">If all mistakes truly cost nothing</td></tr>
+<tr><td data-l="
+
+Decision">Router type</td><td data-l="Options">Trained model; subject table</td><td data-l="Choice and evidence">Table. 78.2% against 78.2% at half routed, and anyone can read it</td><td data-l="What would change it">If requests do not fall into clear types</td></tr>
+<tr><td data-l="
+
+Decision">Default for unknown requests</td><td data-l="Options">Cheap; strong</td><td data-l="Choice and evidence">Strong. A mistake usually costs more than 1.7 cents</td><td data-l="What would change it">If volume is huge and stakes are tiny</td></tr>
+<tr><td data-l="
+
+Decision">Suspicious subject</td><td data-l="Options">Keep; fix; leave out</td><td data-l="Choice and evidence">Leave out and report both. 3% on a four-choice test is not believable</td><td data-l="What would change it">If the original answers are re-scored</td></tr>
+<tr><td data-l="
+
+Decision">Where to start</td><td data-l="Options">All traffic; a few types</td><td data-l="Choice and evidence">Types with little gain. The gap was under 1 point in marketing and 38 in moral scenarios</td><td data-l="What would change it">Local results</td></tr>
+</tbody>
+</table>
+<h2>What this means for a team</h2>
+<p>For most business questions the first step is to work out what a mistake costs, not which router to buy. If a mistake costs more than a few cents, use the strong model and look for savings elsewhere, such as shorter prompts or fewer repeat calls.</p></section><footer><p class="files">Check the work: <a href="analysis.py">analysis code</a>, <a href="results.json">all results</a></p><a class="next" data-open href="../trustlayer/"><span>Next study</span>How do you protect an agent and keep it useful?</a></footer></article></main></body></html>

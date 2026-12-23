@@ -27,12 +27,12 @@ function home() {
     W = innerWidth; H = innerHeight; wide = !matchMedia('(max-width:820px),(max-aspect-ratio:17/20)').matches; root.classList.toggle('wide', wide);
     const p = !wide, hz = S ? S.heroZ() : 60, k = (y, o) => K.push({ y, x: 0, h: 2.1, sx: 0, sy: 0, l: 0, r: 0, b: 0, c: 0, f: 0, ...o }); K = [];
     const A = top(secs.about), Sk = top(secs.skills), Ex = top(secs.experience), J2 = top(jobs[1]), Wk = top(secs.work), Mo = top(secs.more), Co = top(secs.contact), end = document.documentElement.scrollHeight - H;
-    const side = s => p ? { b: 1, sy: -.2 } : s > 0 ? { l: 1, sx: .2 } : { r: 1, sx: -.2 };
+    const side = s => p ? { b: 1, sy: -.2 } : s > 0 ? { l: 1, sx: .215 } : { r: 1, sx: -.215 };
     k(0, { z: hz, t: 0, h: 2.5, sy: p ? .12 : .27, f: 1 }); k(A - H * .85, { z: 13, t: .1, h: 2, sy: p ? .1 : .14 }); k(A - H * .15, { z: -3, t: .16, ...side(1), sx: p ? 0 : .12, ...(p ? { b: 0, c: 1.15, sy: 0 } : {}) });
     k(Sk - H * .6, { z: -15, t: .22, ...side(1), sx: p ? 0 : .12, ...(p ? { b: 0, c: 1.15, sy: 0 } : {}) }); k(Sk, { z: -20, t: .25, ...side(1), sx: p ? 0 : .16, sy: p ? -.1 : 0 }); k(Ex - H, { z: -62, t: .38, ...side(1), sx: p ? 0 : .16, sy: p ? -.1 : 0 });
     const J = s => ({ ...side(s), sx: p ? 0 : .14 * s, ...(p ? { b: 0, c: 1.1, sy: 0 } : {}) }); k(Ex + (p ? H * .3 : 0), { z: -70, t: .44, ...J(1) }); k(J2 - H * .7, { z: -84, t: .5, ...J(1), h: 2.6 }); k(J2, { z: -95, t: .56, ...J(-1), h: 3.2, ...(p ? { c: .5 } : {}) }); if (p) k(J2 + H * .35, { z: -97, t: .58, ...J(-1), h: 3.2 }); k(Wk - H * .6, { z: -106, t: .63, ...J(-1), h: 3.2 });
     k(Wk, { z: -112, t: .74, ...side(1), h: 3 });
-    studies.forEach((s, i) => { const y = top(s), sd = i % 2 ? -1 : 1, d = p ? 19 : 17.5; k(y - H * .1, { z: Z[i] + d + 1.5, t: .77 + i * .02, h: 3.3, ...side(sd) }); k(y + s.offsetHeight - H * 1.1, { z: Z[i] + d - 2.2, t: .78 + i * .02, h: 3.3, ...side(sd) }); });
+    studies.forEach((s, i) => { const y = top(s), sd = i % 2 ? -1 : 1, d = p ? 19 : 17.5; k(y - H * .1, { z: Z[i] + d + 1.5, t: .77 + i * .02, h: 3.3, ...side(sd) }); k(y + s.offsetHeight - H * 1.1, { z: Z[i] + d - .7, t: .78 + i * .02, h: 3.3, ...side(sd) }); });
     k(Mo - H * .2, { z: Z[4] - 6, t: .88, h: 3, c: 1 }); k(Co - H * .75, { z: Z[4] - 22, t: .92, h: 2.8, c: .9 }); k(Math.min(Co + H * .1, end - 10), { z: Z[4] - 36, t: .97, h: 2.4, c: .18, sy: .14 }); k(end + 1, { z: Z[4] - 42, t: 1, h: 2.4, c: .12, sy: .14 });
     for (let i = 1; i < K.length; i++) if (K[i].y <= K[i - 1].y) K[i].y = K[i - 1].y + 1;
   }

@@ -42,9 +42,9 @@ function home() {
   items.forEach((li, i) => { $('button', li).onclick = () => { const y = top(secs.skills), span = secs.skills.offsetHeight - H; scrollTo({ top: y + span * (i + .5) / 5, behavior: still ? 'auto' : 'smooth' }); }; });
   const fades = $$('.long .in,.study .in,.job .in,.intro .in'); let fv = [];
   function ui(y, st) {
-    if (wide) fades.forEach((e, i) => { const t = e.getBoundingClientRect(), o = clamp(1 + t.top / (H * .2)); if (o !== fv[i]) { fv[i] = o; e.style.opacity = o; } }); else if (fv.length) { fades.forEach(e => { e.style.opacity = ''; }); fv = []; }
+    let tall = false; if (wide) fades.forEach((e, i) => { const t = e.getBoundingClientRect(), o = clamp(1 + (t.bottom - H) / (H * .2)); if (t.height > H + 4 && t.top < 0 && t.bottom > 0) tall = true; if (o !== fv[i]) { fv[i] = o; e.style.opacity = o; } }); else if (fv.length) { fades.forEach(e => { e.style.opacity = ''; }); fv = []; }
     setSkill(Math.floor(clamp((y - top0.skills) / top0.span, 0, .999) * 5));
-    const th = st.t > .535 ? 'night' : 'day'; if (th !== theme) { theme = th; body.dataset.theme = th; } const so = !wide || y > top0.more - H * .5; if (so !== solid) { solid = so; root.classList.toggle('solid', so); }
+    const th = st.t > .535 ? 'night' : 'day'; if (th !== theme) { theme = th; body.dataset.theme = th; } const so = !wide || tall || y > top0.more - H * .5; if (so !== solid) { solid = so; root.classList.toggle('solid', so); }
     let id = null; for (const n of ['about', 'skills', 'experience', 'work', 'contact']) if (y + H * .45 >= top0[n]) id = n; navs.forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     veil[0].style.opacity = st.l; veil[1].style.opacity = st.r; veil[2].style.opacity = st.b; veil[3].style.opacity = st.c; veil[4].style.opacity = st.f; const ho = clamp(1.15 - y / H * 2.4); if (ho !== heroO) { heroO = ho; heroEls.forEach(e => { e.style.opacity = ho; e.style.visibility = ho ? '' : 'hidden'; }); }
     const c = S && theme === 'day' ? S.fogHex() : ''; if (c !== vcol) { vcol = c; c ? root.style.setProperty('--veil', c) : root.style.removeProperty('--veil'); body.style.setProperty('--veil', c || '#03161c'); }
@@ -55,7 +55,7 @@ function home() {
     if (wide) items.forEach((li, g) => $$('ul li', li).forEach((w, i) => { const c = i % 2, r = Math.floor(i / 2), z = -20 - (g + .5) / 5 * 42 - 9.5 - ((i * 37) % 5) * .55; add('w', w.textContent, { g, at: () => [-1.55 + c * 3.3 + ((i * 53) % 7) * .1, 3.95 - r * .93 + (c ? -.4 : 0), z] }); }));
     S.pieceLabels.forEach((L, i) => L.forEach(l => add('p', l.text, { piece: i, al: l.al, at: l.at })));
   }
-  let snap = false; function place(st) { for (const l of lab) { const p = S.project(l.at()); let a = 0, sc = 1; if (l.g !== undefined) { const on = l.g === active; const w = on && st.z < -17 && st.z > -66 ? 1 : 0; l.a = snap ? w : lerp(l.a || 0, w, .09); a = p.on && p.d > 3 ? l.a * clamp((p.d - 3) / 2) : 0; sc = clamp(11 / p.d, .6, 1.5); } else { const d = st.z - Z[l.piece]; a = clamp((21 - d) / 3) * clamp((d - 9) / 4); }
+  let snap = false; function place(st) { for (const l of lab) { const p = S.project(l.at()); let a = 0, sc = 1; if (l.g !== undefined) { const on = l.g === active; const w = on && st.z < -17 && st.z > -66 ? 1 : 0; l.a = snap ? w : lerp(l.a || 0, w, .09); a = p.on && p.d > 3 ? l.a * clamp((p.d - 3) / 2) : 0; sc = clamp(11 / p.d, .6, 1.45) * clamp(H / 780, .6, 1.15); } else { const d = st.z - Z[l.piece]; a = clamp((21 - d) / 3) * clamp((d - 9) / 4); }
       if (a < .01) { if (l.vis) { l.el.style.opacity = 0; l.vis = false; } continue; } l.vis = true; l.el.style.opacity = a; const ox = l.al === 'l' ? '0' : '-50%'; l.el.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) translate(${ox},-50%) scale(${sc.toFixed(3)})`; } }
   remeasure(); Object.assign(cur, at(scrollY)); ui(scrollY, cur);
   addEventListener('scroll', () => { if (!S) ui(scrollY, at(scrollY)); }, { passive: true });

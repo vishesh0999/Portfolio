@@ -211,7 +211,7 @@ export function createScene(canvas, { small }) {
     setEnv(st.t); const night = smooth(.57, .72, st.t), dusk = smooth(.38, .54, st.t) * (1 - night);
     camera.position.set(st.x + st.mx * .7, st.y - st.my * .3 + Math.sin(time * .5) * .02, st.z); camera.rotation.set(st.my * .012, -st.mx * .03, 0);
     camera.setViewOffset(W, H, Math.round(-st.sx * W), Math.round(-st.sy * H), W, H);
-    sky.position.set(camera.position.x, 0, camera.position.z); skyU.uT.value = time; skyU.uNight.value = night; skyU.uDusk.value = dusk; skyU.uMoon.value.set(.02, lerp(-.1, .064, smooth(.86, .985, st.t)), -1);
+    sky.position.set(camera.position.x, 0, camera.position.z); skyU.uT.value = time; skyU.uNight.value = night; skyU.uDusk.value = dusk; skyU.uMoon.value.set(.02, lerp(-.1, H < 560 ? .012 : .064, smooth(.86, .985, st.t)), -1);
     scene.fog.color.copy(env.hor); sun.color.copy(env.sun); sun.intensity = env.si; sun.position.copy(camera.position).addScaledVector(env.dir, 60); sun.target.position.copy(camera.position); hemi.color.copy(env.mid).lerp(C('#fff'), .35 * (1 - night)); hemi.groundColor.copy(env.salt).multiplyScalar(.8); hemi.intensity = env.hi;
     wu.uT.value = time; const px = H * renderer.getPixelRatio() / (2 * Math.tan(camera.fov * Math.PI / 360));
     for (const o of [lamps, field, guide, ...pieces]) { o.material.uniforms.uT.value = time; o.material.uniforms.uPx.value = px * (portrait && o.isPiece ? .7 : 1); }

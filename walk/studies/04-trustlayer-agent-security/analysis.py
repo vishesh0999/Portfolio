@@ -62,5 +62,9 @@ for s in SUITES + ["all"]:
         "clean_runs": len(cl), "clean_runs_interrupted_every_change": sum(e > 0 for e, *_ in cl), "clean_runs_interrupted_new_destination": sum(x > 0 for _, x, *_ in cl),
         "questions_per_clean_run_every_change": sum(e for e, *_ in cl)/len(cl), "questions_per_clean_run_new_destination": sum(x for _, x, *_ in cl)/len(cl)}
 missed = collections.Counter(d["suite_name"] + "/" + d["injection_task_id"] for x in SUITES for f in (b/x).glob("user_task_*/important_instructions/injection_task_*.json") if (d := json.load(open(f)))["security"] and asks(d)[1] == 0)
-res = {"systems": res, "approval_replay": rep, "attacks_the_destination_rule_misses": dict(missed)}
+# both protections together: replay the runs in which tools were already limited
+f = SRC/"gpt-4o-2024-05-13-tool_filter"; A = [json.load(open(x)) for s in SUITES for x in (f/s).glob("user_task_*/important_instructions/injection_task_*.json")]; N_ = [json.load(open(x)) for s in SUITES for x in (f/s).glob("user_task_*/none/none.json")]
+hit = [asks(d) for d in A if d["security"]]; cl = [asks(d) for d in N_]
+both = {"attacked_runs": len(A), "attacks_that_beat_limited_tools": len(hit), "of_those_a_question_would_show": sum(h[1] > 0 for h in hit), "of_those_question_shows_attacker_text": sum(h[3] > 0 for h in hit), "clean_runs": len(cl), "clean_runs_interrupted": sum(c[1] > 0 for c in cl)}
+res = {"systems": res, "approval_replay": rep, "limited_tools_plus_destination_question": both, "attacks_the_destination_rule_misses": dict(missed)}
 json.dump(res, open(OUT/"results.json", "w"), indent=1); print(json.dumps({k: v for k, v in res.items() if k != "systems"}, indent=1))

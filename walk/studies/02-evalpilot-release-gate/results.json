@@ -285,52 +285,79 @@
   "target_5pct_true_2pct": 203,
   "target_5pct_true_3pct": 457,
   "target_5pct_true_4.4pct": 4605,
-  "target_10pct_true_5pct": 139
+  "target_10pct_true_5pct": 139,
+  "no_errors_at_all_target_5pct": 73,
+  "for_80pct_chance_to_pass": {
+   "true_1pct": 173,
+   "true_2pct": 337,
+   "true_3pct": 849
+  },
+  "top_of_range_after_20_answers_and_no_errors": 0.1611301254949332
+ },
+ "same_source_gpt4_against_gpt35": {
+  "QA": {
+   "pairs": 917,
+   "only_gpt4_wrong": 26,
+   "only_gpt35_wrong": 58,
+   "p": 0.0006279472715818218
+  },
+  "Summary": {
+   "pairs": 943,
+   "only_gpt4_wrong": 61,
+   "only_gpt35_wrong": 41,
+   "p": 0.0594005369034335
+  },
+  "Data2txt": {
+   "pairs": 1033,
+   "only_gpt4_wrong": 192,
+   "only_gpt35_wrong": 174,
+   "p": 0.37423911107641944
+  }
  },
  "gate_simulation": {
   "case": "gpt-4 QA, true rate 0.0437, target 5%",
   "n=20": {
-   "point": 0.78325,
-   "upper bound": 0.0
+   "point": 0.7830559654224847,
+   "upper bound": 0
   },
   "n=50": {
-   "point": 0.62625,
-   "upper bound": 0.0
+   "point": 0.6255961797516186,
+   "upper bound": 0
   },
   "n=100": {
-   "point": 0.721,
-   "upper bound": 0.01025
+   "point": 0.7273087758866608,
+   "upper bound": 0.011460732388854915
   },
   "n=200": {
-   "point": 0.7485,
-   "upper bound": 0.02125
+   "point": 0.7395138451378906,
+   "upper bound": 0.0232586534040027
   },
   "n=400": {
-   "point": 0.774,
-   "upper bound": 0.06575
+   "point": 0.7750463168497916,
+   "upper bound": 0.06469580523371223
   }
  },
  "gate_simulation_bad": {
   "case": "gpt-3.5 QA, true rate 0.0806, target 5%",
   "n=20": {
-   "point": 0.5085,
-   "upper bound": 0.0
+   "point": 0.5124932151970689,
+   "upper bound": 0
   },
   "n=50": {
-   "point": 0.2155,
-   "upper bound": 0.0
+   "point": 0.22119245837897883,
+   "upper bound": 0
   },
   "n=100": {
-   "point": 0.1685,
-   "upper bound": 0.00025
+   "point": 0.1739873582387268,
+   "upper bound": 0.00022300603567703117
   },
   "n=200": {
-   "point": 0.07575,
-   "upper bound": 0.0
+   "point": 0.06500379267540844,
+   "upper bound": 5.262485735648645e-05
   },
   "n=400": {
-   "point": 0.00975,
-   "upper bound": 0.0
+   "point": 0.011473485908052885,
+   "upper bound": 7.74482607574084e-06
   }
  },
  "checker": {
@@ -423,6 +450,13 @@
     "caught": 0.3454231433506045,
     "left_after_review": 0.4211111111111111
    }
+  },
+  "two_gpt_models_only": {
+   "n": 891,
+   "bad_rate": 0.09876543209876543,
+   "auc": 0.8173751839692063,
+   "review_share": 0.27,
+   "caught": 0.6590909090909091
   }
  }
 }

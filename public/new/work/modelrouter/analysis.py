@@ -48,5 +48,12 @@ res["money"] = {"prices_per_million_tokens": PRICE, "cost_per_answer": {"strong"
   "break_even_cost_of_a_wrong_answer": (cS-cW)/(s.mean()-w.mean()),
   "per_1000_answers": {f"${f}": {"all cheap": 1000*total(0, f), "half routed": 1000*total(.5, f), "all strong": 1000*total(1, f)} for f in (0, .01, .05, .25, 1, 5)},
   "best_share_to_strong": {f"${f}": min((i/20 for i in range(21)), key=lambda q: total(q, f)) for f in (0, .005, .01, .02, .05, .1, .25, 1, 5)}}
+F = (.005, .01, .017, .02, .03, .05, .1, .25, 1)
+res["money"]["saving_of_best_mix_against_best_single_model"] = {f"${f}": 1 - min(total(i/20, f) for i in range(21))/min(total(0, f), total(1, f)) for f in F}
+rng = np.random.default_rng(1); b = []
+for _ in range(4000): i = rng.integers(0, len(w), len(w)); b.append((np.array(cs)[i].mean() - np.array(cw)[i].mean())/(s[i].mean() - w[i].mean()))
+res["money"]["break_even_95pct_range"] = [float(x) for x in np.quantile(b, [.025, .975])]
+wm, sm, tm, lm, _ = mm; n = len(wm); half = lambda sc: np.where(np.argsort(np.argsort(-(sc + np.random.default_rng(0).random(n)*1e-9))) < round(n/2), sm, wm); d = half(lm) - half(tm)
+res["mmlu"]["table_minus_router_at_half_95pct_range"] = [float(x) for x in np.quantile([d[rng.integers(0, n, n)].mean() for _ in range(2000)], [.025, .975])]
 json.dump(res, open(OUT/"results.json", "w"), indent=1); r = json.loads(json.dumps(res)); sj = r["mmlu"].pop("subjects"); [r[k].pop("curve") for k in ("mmlu", "gsm8k")]
 print(json.dumps(r)); print(sorted([(round(v["strong"]-v["cheap"], 3), k, v["n"]) for k, v in sj.items()])[:6], sorted([(round(v["strong"]-v["cheap"], 3), k, v["n"]) for k, v in sj.items()])[-6:])

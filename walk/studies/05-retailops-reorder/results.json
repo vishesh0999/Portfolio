@@ -279,5 +279,65 @@
   "HOBBIES_2": 0.02960167714884696,
   "HOUSEHOLD_1": 0.020997115372711178,
   "HOUSEHOLD_2": 0.03203068715072921
+ },
+ "timing": {
+  "units_lost_a_week": 1470.2083333333333,
+  "units_sold_a_week": 50973.459635416664,
+  "share_lost_before_a_new_order_can_land": 0.8807141844976619,
+  "list_reach_among_units_an_order_can_still_save": {
+   "sales jumped versus usual": 0.23371108963659257,
+   "biggest sellers": 0.35143049576854374,
+   "random": 0.04383730123868927
+  },
+  "list_used_only_to_order_more": {
+   "lost_units_change": -0.16800340087856025,
+   "stock_change": 0.08377363195824161
+  },
+  "more_safety_stock_for_everything": {
+   "k=2.25": {
+    "lost_units_change": -0.1732180813376789,
+    "stock_change": 0.08234203246389549
+   },
+   "k=3.0": {
+    "lost_units_change": -0.4940909735014879,
+    "stock_change": 0.3336650380182453
+   }
+  },
+  "top_up_next_day": {
+   "runs out before the next delivery": {
+    "lost_units_change": -0.48723253507156017,
+    "stock_change": -0.0029726113388879316,
+    "units_moved_a_week": 2391.4166666666665,
+    "lines_topped_up_a_week": 248.79166666666666,
+    "units_saved_per_line_topped_up": 2.8792497069167644
+   },
+   "sales jumped versus usual": {
+    "lost_units_change": -0.3699589060507298,
+    "stock_change": -0.0022377881013051493,
+    "units_moved_a_week": 1869.7083333333333,
+    "lines_topped_up_a_week": 167.04166666666666,
+    "units_saved_per_line_topped_up": 3.2561736093788975
+   },
+   "biggest sellers": {
+    "lost_units_change": -0.26801757120589487,
+    "stock_change": -0.0022750348588185254,
+    "units_moved_a_week": 1137.9166666666667,
+    "lines_topped_up_a_week": 50.75,
+    "units_saved_per_line_topped_up": 7.764367816091954
+   },
+   "random": {
+    "lost_units_change": -0.020972084455150863,
+    "stock_change": 4.4812505133107194e-05,
+    "units_moved_a_week": 144.79166666666666,
+    "lines_topped_up_a_week": 24.958333333333332,
+    "units_saved_per_line_topped_up": 1.2353923205342237
+   }
+  },
+  "top_up_after_two_days": {
+   "runs out before the next delivery": {
+    "lost_units_change": -0.30684426810259313,
+    "stock_change": -0.0025857397442472507
+   }
+  }
  }
 }

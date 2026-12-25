@@ -1,13 +1,16 @@
 # ShopMind: decisions
 
-| Decision | Options | Choice and evidence | What would change it |
+| Decision | Options | What I chose and why | What would change my mind |
 |---|---|---|---|
-| What counts as reliable | Average success; success every time | Every time. 69% on one try is 36% across eight | If customers rarely repeat a request type |
-| What approval means | Yes in chat; receipt from store data | Receipt. 90% (Claude) and 84% (GPT-4o) of wrong changes followed a yes | If the receipt does no better in a live test |
-| When to act alone | Always; by action type; when two runs agree | Two runs agree. It cut wrong changes by 63% to 75% | If model cost per request beats the cost of review |
-| What goes first | Exchanges; returns and addresses | Returns and order addresses. Claude's exact match was 88% and 89%, against 76% for exchanges | If the cost of a wrong address (a lost parcel) proves higher |
-| Asking the model how sure it is | Use its confidence; use agreement | Agreement. It can be checked; this data has no confidence score to test | If a calibrated score matches it at half the cost |
+| What counts as reliable | Right on average, or right every time | Every time. 69% on one try becomes 36% across eight | If customers almost never repeat a type of request |
+| What counts as approval | A yes in the chat, or a receipt from shop data | The receipt. A yes came before 90% of Claude's wrong changes and 93% of its right ones | If the receipt does no better in a live test |
+| When the agent acts alone | Always, when two runs agree, or not yet | Not yet. Two matching runs cut wrong changes by 63% to 75%, but 1 in 10 of what's left is still wrong | A newer model that gets under 2 in 100 |
+| How many runs | Two, three or four | Two. With four, a person checks 57% to 66% of the changes, so there's little left to automate | If model calls get much cheaper and review stays expensive |
+| What goes first | Exchanges, or returns and addresses | Returns and order addresses. Claude got 88% and 89% of these exactly right, against 76% for exchanges | If a lost parcel turns out to cost more than a wrong exchange |
+| Ask the model how sure it is | Use its confidence, or use agreement | Agreement. I can check it, and this data has no confidence score to test | If a confidence score works as well at half the cost |
 
-## A correction made during the work
+## Two things I got wrong first
 
-An early version of the analysis treated "a person approves every change" as zero mistakes. The agent's rules showed that approval was already required, so that line was removed and replaced with a count of how often a yes came before a wrong change.
+My first version treated "a person approves every change" as zero mistakes. Then I read the agent's rules and saw that approval was already required, so I dropped that line and counted how often a yes came before a wrong change.
+
+My second version said 90% of wrong changes came after a yes, and stopped there. That sounds shocking until you check the right changes too, where it was 93%. The honest point is that the yes doesn't separate good changes from bad ones.

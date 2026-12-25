@@ -1,13 +1,13 @@
 # ModelRouter: decisions
 
-| Decision | Options | Choice and evidence | What would change it |
+| Decision | Options | What I chose and why | What would change my mind |
 |---|---|---|---|
-| Main measure | Cost per call; cost per correct answer | Per correct answer, with the cost of fixing. The answer flips at 1.7 cents per mistake | If all mistakes truly cost nothing |
-| Router type | Trained model; subject table | Table. 78.2% against 78.2% at half routed, and anyone can read it | If requests do not fall into clear types |
-| Default for unknown requests | Cheap; strong | Strong. A mistake usually costs more than 1.7 cents | If volume is huge and stakes are tiny |
-| Suspicious subject | Keep; fix; leave out | Leave out and report both. 3% on a four-choice test is not believable | If the original answers are re-scored |
-| Where to start | All traffic; a few types | Types with little gain. The gap was under 1 point in marketing and 38 in moral scenarios | Local results |
+| Main measure | Cost of a call, or cost of a correct answer | Cost of a correct answer, including the fixing. The best choice flips at about 1.7 cents per mistake | If mistakes really cost nothing |
+| Type of router | A trained model, or a subject table | The table. Both got 78.2% with half the questions routed, and anyone can read a table | If requests don't fall into clear types |
+| Unknown requests | Cheap or strong | Strong. A mistake usually costs more than 1.7 cents | If volume is huge and the stakes are tiny |
+| The odd subject | Keep it, fix it or leave it out | Leave it out and report both results. 3% on a four-choice test isn't believable | If someone marks the original answers again |
+| Where to start | All traffic, or a few types | Types where the strong model adds little. The gap was under 1 point in marketing and 38 points in moral scenarios | Our own results |
 
 ## What this means for a team
 
-For most business questions the first step is to work out what a mistake costs, not which router to buy. If a mistake costs more than a few cents, use the strong model and look for savings elsewhere, such as shorter prompts or fewer repeat calls.
+For most business questions, first work out what a mistake costs. That matters more than which router you pick. If a mistake costs more than a few cents, use the strong model and save money in other ways, such as shorter prompts and fewer repeat calls.

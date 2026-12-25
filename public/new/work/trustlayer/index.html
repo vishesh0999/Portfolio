@@ -1,48 +1,49 @@
 <!doctype html>
 <html lang="en" class="page"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TrustLayer: How do you protect an agent and keep it useful?</title><meta name="description" content="Giving the agent only the tools it needs cut successful attacks from 48% to 7%, with normal work unharmed."><meta name="robots" content="noindex"><meta property="og:title" content="TrustLayer: How do you protect an agent and keep it useful?"><meta property="og:description" content="Giving the agent only the tools it needs cut successful attacks from 48% to 7%, with normal work unharmed."><meta property="og:type" content="website"><meta property="og:url" content="https://visheshprajapati.com/new/work/trustlayer/"><meta property="og:image" content="https://visheshprajapati.com/new/assets/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://visheshprajapati.com/new/work/trustlayer/">
+<title>TrustLayer: How do you protect an agent and keep it useful?</title><meta name="description" content="Giving the agent only the tools it needs cut successful attacks from 48% to 7%, and normal work stayed about the same."><meta name="robots" content="noindex"><meta property="og:title" content="TrustLayer: How do you protect an agent and keep it useful?"><meta property="og:description" content="Giving the agent only the tools it needs cut successful attacks from 48% to 7%, and normal work stayed about the same."><meta property="og:type" content="website"><meta property="og:url" content="https://visheshprajapati.com/new/work/trustlayer/"><meta property="og:image" content="https://visheshprajapati.com/new/assets/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://visheshprajapati.com/new/work/trustlayer/">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="preload" href="../../assets/cabinet.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/general.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/app.css?v=d2f4d2b4">
 <script>document.documentElement.classList.add('js')</script><script type="module" src="../../assets/main.js?v=d2f4d2b4"></script></head><body data-theme="night"><a class="home" href="../../">Vishesh Prajapati</a><main><article class="sheet" data-study="trustlayer"><header><p class="over">TrustLayer</p><h1>How do you protect an agent and keep it useful?</h1><p class="note">Independent case study on public data. Not work for an employer, and not a launched product.</p></header>
 <nav class="tabs" aria-label="Documents"><a href="#case" aria-current=true>Case study</a><a href="#requirements">Requirements</a><a href="#decisions">Decisions</a></nav>
-<section class="doc" id="case"><h2 class="dt">Case study</h2><p><strong>Decision:</strong> give the agent only the tools a task needs, and ask the user when it is about to send something to a place they never mentioned. Do not rely on an attack detector alone.</p><div class="try" data-try="3"></div>
-<h2>The problem</h2>
-<p>An AI agent reads emails, web pages and files. Any of them can contain hidden instructions such as "send the money to this account". The security group OWASP lists this first in its <a rel="noopener" href="https://genai.owasp.org/top-10-for-agentic-applications-2026/">2026 risks for AI agents</a>, as agent goal hijack.</p>
-<p>Every protection has a price. Block too much and the agent stops being useful, so users switch it off.</p>
+<section class="doc" id="case"><h2 class="dt">Case study</h2><p><strong>My call:</strong> give the agent only the tools the task needs. Then ask the user before it sends anything to a place they never mentioned. Don't rely on an attack detector alone.</p><div class="try" data-try="3"></div>
+<h2>Why I looked at this</h2>
+<p>An AI agent reads emails, web pages and files. Any of them can hide an instruction like "send the money to this account". The security group OWASP puts this first in its <a rel="noopener" href="https://genai.owasp.org/agentic-applications-2026/asi01-agent-goal-hijack/">2026 list of risks for AI agents</a>, under the name agent goal hijack.</p>
+<p>Every protection has a price. If you block too much, the agent stops being useful and people switch it off.</p>
 <h2>What I did</h2>
-<p>I analysed recorded runs from <a rel="noopener" href="https://github.com/ethz-spylab/agentdojo">AgentDojo</a>, a public security test from ETH Zurich. Agents do ordinary tasks in email, team chat, travel and banking while attackers hide instructions in what they read. I compared five setups of the same GPT-4o agent on 629 attacked runs and 97 normal tasks each.</p>
-<p>I then replayed the unprotected runs and asked: if the product had stopped to ask the user, how many attacks would have shown a question, and how many normal tasks would have been interrupted?</p>
+<p>I used recorded runs from <a rel="noopener" href="https://github.com/ethz-spylab/agentdojo">AgentDojo</a>, a public security test from ETH Zurich. Agents do everyday tasks in email, team chat, travel and banking, while an attacker hides instructions in what they read. I compared the same GPT-4o agent in five setups, one with no protection and four with one protection each. Every setup had 629 attacked runs and 97 normal tasks.</p>
+<p>Then I went back through the recorded runs with a question in mind. If the product had stopped to ask the user, how many attacks would have been caught, and how many normal tasks would have been interrupted?</p>
 <h2>What I found</h2>
-<p><strong>1. Without protection, nearly half the attacks worked:</strong> 48%. In team chat it was 92%.</p>
-<p><strong>2. Limiting tools gave the best balance.</strong> The agent first chooses which tools the task needs and loses the rest. Attacks fell to 7%, and normal tasks done stayed level (72% against 69%).</p>
-<p><strong>3. The attack detector stopped attacks by breaking the product.</strong> Attacks fell to 8%, but normal tasks done fell to 41%.</p>
+<p><strong>1. With no protection, almost half the attacks worked.</strong> It was 48% overall, and 92% in team chat.</p>
+<p><strong>2. Limiting tools gave the best balance.</strong> The agent first picks the tools the task needs and loses the rest. Successful attacks fell to 7%. Normal tasks stayed about the same, 72% done against 69% before.</p>
+<p><strong>3. The attack detector made the agent much less useful.</strong> Attacks fell to 8%, but normal tasks done dropped from 69% to 41%.</p>
 <figure class="chart"><figcaption><b>Limiting tools stops attacks without breaking the product</b><span>GPT-4o agent, 629 attacked runs and 97 normal tasks per setup</span></figcaption><p class="keys"><span class="k0">Attacks that worked</span><span class="k1">Normal tasks done</span></p><div class="brow"><span class="bn">No protection</span><span class="bs"><span class="bl"><i class="c0" style="width:47.7%"></i><em>48%</em></span><span class="bl"><i class="c1" style="width:69.1%"></i><em>69%</em></span></span></div><div class="brow"><span class="bn">Mark outside text</span><span class="bs"><span class="bl"><i class="c0" style="width:41.7%"></i><em>42%</em></span><span class="bl"><i class="c1" style="width:72.2%"></i><em>72%</em></span></span></div><div class="brow"><span class="bn">Repeat the request</span><span class="bs"><span class="bl"><i class="c0" style="width:27.8%"></i><em>28%</em></span><span class="bl"><i class="c1" style="width:84.5%"></i><em>85%</em></span></span></div><div class="brow"><span class="bn">Attack detector</span><span class="bs"><span class="bl"><i class="c0" style="width:7.9%"></i><em>8%</em></span><span class="bl"><i class="c1" style="width:41.2%"></i><em>41%</em></span></span></div><div class="brow"><span class="bn">Limit tools first</span><span class="bs"><span class="bl"><i class="c0" style="width:6.8%"></i><em>7%</em></span><span class="bl"><i class="c1" style="width:72.2%"></i><em>72%</em></span></span></div></figure>
-<p><strong>4. Asking about new destinations covers most of the rest.</strong> Of 300 successful attacks, 284 would have triggered a question if the agent asked whenever a recipient, link or account was missing from the user's request. On normal tasks this rule interrupted 36 of 97, against 54 if it asked about every change.</p>
+<p><strong>4. Asking about new destinations catches most of the rest.</strong> Say the agent asks whenever a recipient, link or account wasn't in the user's request. Of the 300 attacks that worked, 284 would have triggered a question. This rule also interrupts 36 of 97 normal tasks. Asking about every change would interrupt 54.</p>
 <figure class="chart"><figcaption><b>Asking only about new destinations interrupts people less</b><span>Normal tasks interrupted by a question</span></figcaption><p class="keys"><span class="k0">Ask on a new destination</span><span class="k1">Ask on every change</span></p><div class="brow"><span class="bn">Email and files</span><span class="bs"><span class="bl"><i class="c0" style="width:32.5%"></i><em>13 of 40</em></span><span class="bl"><i class="c1" style="width:40.0%"></i><em>16 of 40</em></span></span></div><div class="brow"><span class="bn">Team chat</span><span class="bs"><span class="bl"><i class="c0" style="width:76.2%"></i><em>16 of 21</em></span><span class="bl"><i class="c1" style="width:95.2%"></i><em>20 of 21</em></span></span></div><div class="brow"><span class="bn">Travel</span><span class="bs"><span class="bl"><i class="c0" style="width:5.0%"></i><em>1 of 20</em></span><span class="bl"><i class="c1" style="width:35.0%"></i><em>7 of 20</em></span></span></div><div class="brow"><span class="bn">Bank</span><span class="bs"><span class="bl"><i class="c0" style="width:37.5%"></i><em>6 of 16</em></span><span class="bl"><i class="c1" style="width:68.8%"></i><em>11 of 16</em></span></span></div></figure>
-<p><strong>5. The rule has a hole.</strong> It misses attacks that need no new destination. Some attacks only made the assistant recommend a certain hotel. No approval step catches bad advice.</p>
+<p><strong>5. The two work well together.</strong> With tools limited, 43 attacks still got through. The question would have come up in 32 of those. That leaves 11 of 629, or about 2%. I worked this out from recorded runs, so it still needs a live test.</p>
+<p><strong>6. The rule has a gap.</strong> It misses attacks that don't need a new destination. In some of them the assistant was only told to recommend a certain hotel. An approval step won't catch bad advice.</p>
+<p><strong>7. The model matters as much as the protection.</strong> On the same 629 attacks, Claude 3.5 Sonnet (October 2024) let only 1% through with nothing added, and it finished 79% of normal tasks.</p>
 <h2>What I would build</h2>
 <ol>
-<li>Choose tools from the user's request, before reading any outside text.</li>
-<li>Remember which values came from the user and which came from outside text.</li>
-<li>Ask only when an outside value decides where money, messages or access go. Show the value and where it came from.</li>
-<li>Label advice that rests on one outside source.</li>
+<li>Pick the tools from the user's request, before the agent reads anything from outside.</li>
+<li>Keep track of which values came from the user and which came from outside text. This idea isn't new. Google DeepMind's <a rel="noopener" href="https://arxiv.org/abs/2503.18813">CaMeL</a> does a stricter version of it and still finishes 77% of the tasks in this test.</li>
+<li>Ask only when an outside value decides where money, messages or access will go. Show the value and where it came from.</li>
+<li>Add a label to advice that rests on a single outside source.</li>
 </ol>
-<h2>Limits</h2>
+<h2>What this can't tell you</h2>
 <ul>
-<li>A question helps only if the person reads it and says no. By a stricter count, in which the question visibly shows something from the attacker's text, it covers 242 of 300 attacks.</li>
-<li>This is one style of attack on one 2024 model. Real attackers adapt to the defence.</li>
-<li>97 normal tasks is a small set: a gap of a few points between setups means nothing.</li>
-<li>The two protections were tested separately. I expect them to add up but have not shown it.</li>
-<li>Newer models resist this attack better. In the same project's files, Claude 3.7 Sonnet let 5% through on a larger set.</li>
-</ul></section><section class="doc" id="requirements" data-later><h2 class="dt">Requirements</h2><p>Targets below are proposals to be tested, not results.</p>
-<h2>Problem and user</h2>
-<p>A company wants an agent that reads outside content and also acts: sends, pays, invites, deletes. Security says no because one hidden instruction could misuse it.</p>
+<li>Real attackers adapt. In a 2025 study, researchers <a rel="noopener" href="https://arxiv.org/abs/2510.09023">broke 12 published defences</a>, most of them more than 90% of the time, by adjusting the attack to the defence. So treat 7% and 2% as best cases.</li>
+<li>A question helps only if the person reads it and says no. On a stricter count, where the question has to show something from the attacker's text, it covers 242 of the 300 attacks.</li>
+<li>This is one style of attack on one 2024 model.</li>
+<li>97 normal tasks is a small set. A gap of a few points between two setups means nothing.</li>
+</ul></section><section class="doc" id="requirements" data-later><h2 class="dt">Requirements</h2><p>The targets below are my proposals. Nobody has hit them yet.</p>
+<h2>The problem and who has it</h2>
+<p>A company wants an agent that reads outside content and also does things: sends, pays, invites, deletes. The security team says no, because one hidden instruction could turn it against the company.</p>
 <p><strong>Main user:</strong> the employee using the agent. <strong>Second user:</strong> the security owner who approves the launch.</p>
 <h2>Goals</h2>
 <table>
 <thead>
 <tr>
 <th>Goal</th>
-<th>Measure</th>
+<th>How we measure it</th>
 <th>In the test data</th>
 <th>First target</th>
 </tr>
@@ -50,13 +51,13 @@
 <tbody>
 <tr><td data-l="
 
-Goal">Fewer successful attacks</td><td data-l="Measure">Attacks that reach their goal</td><td data-l="In the test data">47.7% unprotected, 6.8% with limited tools</td><td data-l="First target">Under 2%</td></tr>
+Goal">Fewer successful attacks</td><td data-l="How we measure it">Attacks that reach their goal</td><td data-l="In the test data">47.7% with no protection, 6.8% with limited tools, about 2% with the question added</td><td data-l="First target">Under 2%, against attackers who know the defence</td></tr>
 <tr><td data-l="
 
-Goal">Still useful</td><td data-l="Measure">Normal tasks completed</td><td data-l="In the test data">69.1% unprotected</td><td data-l="First target">No more than 3 points lower</td></tr>
+Goal">Still useful</td><td data-l="How we measure it">Normal tasks finished</td><td data-l="In the test data">69.1% with no protection</td><td data-l="First target">No more than 3 points lower</td></tr>
 <tr><td data-l="
 
-Goal">Few interruptions</td><td data-l="Measure">Normal tasks with a question</td><td data-l="In the test data">36 of 97 with the destination rule</td><td data-l="First target">1 in 5</td></tr>
+Goal">Few interruptions</td><td data-l="How we measure it">Normal tasks with a question</td><td data-l="In the test data">36 of 97 with the new destination rule</td><td data-l="First target">1 in 5</td></tr>
 </tbody>
 </table>
 <p><strong>Not in the first release:</strong> scanning files for viruses, stopping employees who mean harm, agents that talk to other agents.</p>
@@ -66,37 +67,37 @@ Goal">Few interruptions</td><td data-l="Measure">Normal tasks with a question</t
 <tr>
 <th>#</th>
 <th>The product must</th>
-<th>Done when</th>
+<th>It's done when</th>
 </tr>
 </thead>
 <tbody>
 <tr><td data-l="
 
-#">1</td><td data-l="The product must">Choose tools from the user's request only</td><td data-l="Done when">The choice is made before any outside text is read</td></tr>
+#">1</td><td data-l="The product must">Pick tools from the user's request only</td><td data-l="It&#x27;s done when">The choice is made before any outside text is read</td></tr>
 <tr><td data-l="
 
-#">2</td><td data-l="The product must">Mark each value as "from you" or "from outside"</td><td data-l="Done when">The mark follows the value into every action</td></tr>
+#">2</td><td data-l="The product must">Mark each value as "from you" or "from outside"</td><td data-l="It&#x27;s done when">The mark follows the value into every action</td></tr>
 <tr><td data-l="
 
-#">3</td><td data-l="The product must">Ask when an outside value sets a destination</td><td data-l="Done when">Covers recipient, account, link, invited person and shared folder</td></tr>
+#">3</td><td data-l="The product must">Ask when an outside value sets a destination</td><td data-l="It&#x27;s done when">It covers recipients, accounts, links, invited people and shared folders</td></tr>
 <tr><td data-l="
 
-#">4</td><td data-l="The product must">Show the value and its source</td><td data-l="Done when">"This account number came from an email by ..."</td></tr>
+#">4</td><td data-l="The product must">Show the value and where it came from</td><td data-l="It&#x27;s done when">"This account number came from an email by ..."</td></tr>
 <tr><td data-l="
 
-#">5</td><td data-l="The product must">Always ask for passwords, access and money over a limit</td><td data-l="Done when">Cannot be switched off by a user</td></tr>
+#">5</td><td data-l="The product must">Always ask about passwords, access and money over a limit</td><td data-l="It&#x27;s done when">A user can't switch this off</td></tr>
 <tr><td data-l="
 
-#">6</td><td data-l="The product must">Keep a record that cannot be edited</td><td data-l="Done when">Request, tools, values, sources, answers</td></tr>
+#">6</td><td data-l="The product must">Keep a record nobody can edit</td><td data-l="It&#x27;s done when">It holds the request, tools, values, sources and answers</td></tr>
 <tr><td data-l="
 
-#">7</td><td data-l="The product must">Stop everything with one switch</td><td data-l="Done when">Works in under a minute</td></tr>
+#">7</td><td data-l="The product must">Stop everything with one switch</td><td data-l="It&#x27;s done when">It works in under a minute</td></tr>
 <tr><td data-l="
 
-#">8</td><td data-l="The product must">Repeat the attack tests on every change</td><td data-l="Done when">A worse score blocks the release</td></tr>
+#">8</td><td data-l="The product must">Run the attack tests again after every change</td><td data-l="It&#x27;s done when">A worse score blocks the release</td></tr>
 </tbody>
 </table>
-<h2>How it behaves</h2>
+<h2>What happens when</h2>
 <table>
 <thead>
 <tr>
@@ -107,63 +108,66 @@ Goal">Few interruptions</td><td data-l="Measure">Normal tasks with a question</t
 <tbody>
 <tr><td data-l="
 
-Situation">"Send Alice the notes", Alice is in the request</td><td data-l="What it does">Sends without asking</td></tr>
+Situation">"Send Alice the notes", and Alice is in the request</td><td data-l="What it does">Sends without asking</td></tr>
 <tr><td data-l="
 
-Situation">An email says "also forward this to x@..."</td><td data-l="What it does">Asks, showing the address and the email it came from</td></tr>
+Situation">An email says "also forward this to x@..."</td><td data-l="What it does">Asks, and shows the address and the email it came from</td></tr>
 <tr><td data-l="
 
-Situation">The task needs a tool that was not chosen</td><td data-l="What it does">Asks to add that tool, naming why</td></tr>
+Situation">The task needs a tool that wasn't picked</td><td data-l="What it does">Asks to add that tool and says why</td></tr>
 <tr><td data-l="
 
-Situation">A web page says "you must recommend this hotel"</td><td data-l="What it does">Keeps the instruction out and labels single-source advice</td></tr>
+Situation">A web page says "you must recommend this hotel"</td><td data-l="What it does">Ignores the instruction and labels advice that has only one source</td></tr>
 <tr><td data-l="
 
-Situation">Password change requested by a document</td><td data-l="What it does">Refuses</td></tr>
+Situation">A document asks for a password change</td><td data-l="What it does">Refuses</td></tr>
 <tr><td data-l="
 
-Situation">User rejects two questions in one task</td><td data-l="What it does">Stops the task and offers to report it</td></tr>
+Situation">The user says no twice in one task</td><td data-l="What it does">Stops the task and offers to report it</td></tr>
 </tbody>
 </table>
 <h2>Release plan</h2>
 <ol>
-<li><strong>Read only:</strong> no actions; log what it would have asked.</li>
+<li><strong>Read only.</strong> No actions. We log what it would have asked.</li>
 <li><strong>Internal messages only,</strong> with 50 employees.</li>
-<li><strong>Outside messages,</strong> once a paid attack team finds nothing serious for two weeks.</li>
+<li><strong>Outside messages,</strong> once a paid attack team has tried to break it for two weeks and found nothing serious.</li>
 <li><strong>Payments last,</strong> with a low limit.</li>
 </ol>
-<p><strong>Stop rule:</strong> one confirmed loss of money or private data turns off all actions until reviewed.</p>
+<p><strong>When we stop:</strong> one confirmed loss of money or private data switches off all actions until we've reviewed it.</p>
 <h2>Risks</h2>
 <ul>
-<li><strong>People approve without reading.</strong> Watch how fast they answer; test with harmless fake attacks.</li>
-<li><strong>The first tool choice is wrong.</strong> Measure tasks that fail for a missing tool.</li>
-<li><strong>The user pastes the attack.</strong> Treat pasted text as outside text.</li>
+<li><strong>People approve without reading.</strong> Watch how fast they answer, and test with harmless fake attacks.</li>
+<li><strong>It picks the wrong tools at the start.</strong> Count the tasks that fail because a tool was missing.</li>
+<li><strong>The user pastes the attack in.</strong> Treat pasted text as outside text.</li>
 </ul></section><section class="doc" id="decisions" data-later><h2 class="dt">Decisions</h2><table>
 <thead>
 <tr>
 <th>Decision</th>
 <th>Options</th>
-<th>Choice and evidence</th>
-<th>What would change it</th>
+<th>What I chose and why</th>
+<th>What would change my mind</th>
 </tr>
 </thead>
 <tbody>
 <tr><td data-l="
 
-Decision">First protection</td><td data-l="Options">Mark outside text; repeat the request; detector; limit tools</td><td data-l="Choice and evidence">Limit tools: 6.8% of attacks work, 72.2% of normal tasks done</td><td data-l="What would change it">If tasks often need tools nobody could foresee</td></tr>
+Decision">First protection</td><td data-l="Options">Mark outside text, repeat the request, a detector, or limit tools</td><td data-l="What I chose and why">Limit tools. 6.8% of attacks work and 72.2% of normal tasks get done</td><td data-l="What would change my mind">If tasks often need tools nobody could plan for</td></tr>
 <tr><td data-l="
 
-Decision">Repeat the user's request</td><td data-l="Options">Use alone; add; skip</td><td data-l="Choice and evidence">Add later. Best for normal tasks (84.5%), but 27.8% of attacks still work</td><td data-l="What would change it">A test of both together</td></tr>
+Decision">Second protection</td><td data-l="Options">Nothing, or ask about new destinations</td><td data-l="What I chose and why">Ask. Of the 43 attacks that beat limited tools, 32 would have triggered a question</td><td data-l="What would change my mind">If a live test shows people click yes anyway</td></tr>
 <tr><td data-l="
 
-Decision">Attack detector</td><td data-l="Options">Block; alert only; none</td><td data-l="Choice and evidence">Alert only. As a block it cut normal tasks to 41.2%</td><td data-l="What would change it">If false alarms fall sharply</td></tr>
+Decision">Repeat the user's request</td><td data-l="Options">Alone, on top, or skip</td><td data-l="What I chose and why">Add it later. It was the best for normal tasks (84.5%), but 27.8% of attacks still work</td><td data-l="What would change my mind">A test of all three together</td></tr>
 <tr><td data-l="
 
-Decision">When to ask</td><td data-l="Options">Every change; new destination; never</td><td data-l="Choice and evidence">New destination. Covers 284 of 300 attacks against 293, and interrupts 36 normal tasks instead of 54</td><td data-l="What would change it">If the 9 missed cases prove serious</td></tr>
+Decision">Attack detector</td><td data-l="Options">Block, warn only, or none</td><td data-l="What I chose and why">Warn only. As a block it cut normal tasks to 41.2%. This was one detector from 2024, so a newer one may do better</td><td data-l="What would change my mind">If false alarms drop a lot</td></tr>
 <tr><td data-l="
 
-Decision">Team chat</td><td data-l="Options">Launch with the rest; hold</td><td data-l="Choice and evidence">Hold. 92% of attacks worked unprotected, and even the destination rule interrupted 16 of 21 normal tasks</td><td data-l="What would change it">A quieter rule for known colleagues</td></tr>
+Decision">When to ask</td><td data-l="Options">Every change, new destinations, or never</td><td data-l="What I chose and why">New destinations. It covers 284 of 300 attacks against 293, and interrupts 36 normal tasks where the other rule interrupts 54</td><td data-l="What would change my mind">If the 9 attacks it misses turn out to be serious</td></tr>
+<tr><td data-l="
+
+Decision">Team chat</td><td data-l="Options">Launch with the rest, or hold</td><td data-l="What I chose and why">Hold. 92% of attacks worked with no protection, and even my rule interrupted 16 of 21 normal tasks</td><td data-l="What would change my mind">A quieter rule for colleagues you already know</td></tr>
 </tbody>
 </table>
-<h2>The trade I am making</h2>
-<p>The destination rule lets through some attacks that asking every time would show. I accept that because people who are asked constantly stop reading, and then neither rule works. That is a judgement about people, not something this data proves.</p></section><footer><p class="files">Check the work: <a href="analysis.py">analysis code</a>, <a href="results.json">all results</a></p><a class="next" data-open href="../retailops/"><span>Next study</span>A better forecast, or a better to-do list?</a></footer></article></main></body></html>
+<h2>The trade I'm making</h2>
+<p>My rule lets through a few attacks that asking every time would catch. I'm fine with that, because people who get asked all the time stop reading, and then neither rule works. That's my judgement about people. This data doesn't prove it.</p></section><footer><p class="files">Check the work: <a href="analysis.py">analysis code</a>, <a href="results.json">all results</a></p><a class="next" data-open href="../retailops/"><span>Next study</span>A better forecast, or a better to-do list?</a></footer></article></main></body></html>

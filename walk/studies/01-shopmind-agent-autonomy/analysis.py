@@ -37,6 +37,31 @@ def wilson(k, n, z=1.96):
     p = k / n; d = 1 + z*z/n; c = p + z*z/(2*n); h = z*math.sqrt(p*(1-p)/n + z*z/(4*n*n))
     return [(c-h)/d, (c+h)/d]
 
+# Requests whose correct answer differs in Amazon's corrected copy of this test (github.com/amazon-agi/tau2-bench-verified).
+# Used only for a second look: do the findings survive without them?
+LATER_CORRECTED = {12, 13, 18, 34, 49, 91, 95, 99, 105, 108}
+
+def agree(sets, k):
+    """Act alone only when k separate runs propose the same changes. Averages over every group of k runs of a request."""
+    wrong = alone = change = 0.0
+    for v in sets.values():
+        groups = list(itertools.combinations(v, k)); w = 1/len(groups)
+        for c in groups:
+            change += w*sum(bool(x[0]) for x in c)/k
+            if c[0][0] and all(x[0] == c[0][0] for x in c): alone += w; wrong += w*sum(x[2] for x in c)/k
+    n = len(sets)
+    return {"share_done_alone": alone/change, "wrong_per_100_requests": 100*wrong/n, "wrong_per_100_done_alone": 100*wrong/alone, "review_per_100_requests": 100*(change-alone)/n}
+
+def cut_range(sets, reps=1000):
+    """95% range for how much a matching second run cuts wrong changes, by redrawing requests"""
+    rnd = random.Random(3); per = []
+    for v in sets.values():
+        p = list(itertools.permutations(v, 2)); per.append((sum(a[2] for a, b in p)/len(p), sum(bool(a[0]) and a[0] == b[0] and a[2] for a, b in p)/len(p)))
+    out = []
+    for _ in range(reps):
+        s = [rnd.choice(per) for _ in per]; out.append(1 - sum(x[1] for x in s)/sum(x[0] for x in s))
+    out.sort(); return [out[int(.025*reps)], out[int(.975*reps)]]
+
 def pass_k(by, k):
     """Chance that k random trials of the same task ALL succeed (unbiased estimator used by tau-bench)."""
     return sum(math.comb(sum(v), k) / math.comb(len(v), k) for v in by.values()) / len(by)
@@ -46,7 +71,7 @@ for model, fn in RUNS.items():
     data = json.load(open(SRC / fn))
     by, sets = collections.defaultdict(list), collections.defaultdict(list)
     act = {w: [0, 0] for w in WRITES}
-    outcome = collections.Counter(); wrong_calls = []
+    outcome = collections.Counter(); wrong_calls = []; right_calls = []
     for r in data:
         ok = r["reward"] == 1.0
         w = writes(r); want = {norm(a["name"], a["kwargs"]) for a in r["info"]["task"]["actions"] if a["name"] in WRITES}
@@ -56,6 +81,7 @@ for model, fn in RUNS.items():
         extra = [x for x in w if x[1] not in want]; harm = bool(extra) and not ok
         sets[r["task_id"]].append((frozenset(x[1] for x in w), ok, harm))
         if harm: wrong_calls += extra
+        right_calls += [x for x in w if x[1] in want]
         if ok: outcome["solved"] += 1
         elif extra: outcome["wrong change made"] += 1
         elif want - {x[1] for x in w}: outcome["needed change not made"] += 1
@@ -95,6 +121,11 @@ for model, fn in RUNS.items():
         "outcomes": dict(outcome),
         "actions": {a: {"right": v[0], "total": v[1], "precision": v[0]/v[1], "ci": wilson(*v)} for a, v in act.items() if v[1]},
         "all_actions_precision": sum(v[0] for v in act.values())/tw, "all_actions": tw,
-        "policies": pol, "wrong_changes": len(wrong_calls), "wrong_changes_after_a_chat_yes": sum(x[2] for x in wrong_calls), "agreement_gain_ci": [boot[49], boot[1949]]}
+        "policies": pol, "wrong_changes": len(wrong_calls), "wrong_changes_after_a_chat_yes": sum(x[2] for x in wrong_calls), "agreement_gain_ci": [boot[49], boot[1949]],
+        "right_changes": len(right_calls), "right_changes_after_a_chat_yes": sum(x[2] for x in right_calls),
+        "agreement_by_runs": {k: agree(sets, k) for k in range(1, min(K, 4)+1)}, "cut_by_second_run_ci": cut_range(sets),
+        # the same amount of review, but picked at random instead of by disagreement
+        "same_review_at_random_wrong_per_100_requests": 100*p["harm"]/N*p["agree"]/p["write"],
+        "without_later_corrected_requests": {"requests": len([t for t in sets if t not in LATER_CORRECTED]), **{k: agree({t: v for t, v in sets.items() if t not in LATER_CORRECTED}, k) for k in (1, 2)}}}
 json.dump(res, open(OUT / "results.json", "w"), indent=1)
 print(json.dumps(res, indent=1))

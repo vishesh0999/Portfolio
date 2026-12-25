@@ -1,42 +1,46 @@
 <!doctype html>
 <html lang="en" class="page"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>RetailOps: A better forecast, or a better to-do list?</title><meta name="description" content="The list. Checking 5% of items each week reaches 58% of the sales about to be lost, in a simulation on Walmart&#x27;s public data."><meta name="robots" content="noindex"><meta property="og:title" content="RetailOps: A better forecast, or a better to-do list?"><meta property="og:description" content="The list. Checking 5% of items each week reaches 58% of the sales about to be lost, in a simulation on Walmart&#x27;s public data."><meta property="og:type" content="website"><meta property="og:url" content="https://visheshprajapati.com/new/work/retailops/"><meta property="og:image" content="https://visheshprajapati.com/new/assets/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://visheshprajapati.com/new/work/retailops/">
+<title>RetailOps: A better forecast, or a better to-do list?</title><meta name="description" content="The list, if help can arrive the next day. Topping up 250 of 5,000 items a week cut lost sales by 49% in a simulation on Walmart&#x27;s public data."><meta name="robots" content="noindex"><meta property="og:title" content="RetailOps: A better forecast, or a better to-do list?"><meta property="og:description" content="The list, if help can arrive the next day. Topping up 250 of 5,000 items a week cut lost sales by 49% in a simulation on Walmart&#x27;s public data."><meta property="og:type" content="website"><meta property="og:url" content="https://visheshprajapati.com/new/work/retailops/"><meta property="og:image" content="https://visheshprajapati.com/new/assets/share.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://visheshprajapati.com/new/work/retailops/">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="preload" href="../../assets/cabinet.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/general.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../assets/app.css?v=d2f4d2b4">
 <script>document.documentElement.classList.add('js')</script><script type="module" src="../../assets/main.js?v=d2f4d2b4"></script></head><body data-theme="night"><a class="home" href="../../">Vishesh Prajapati</a><main><article class="sheet" data-study="retailops"><header><p class="over">RetailOps</p><h1>A better forecast, or a better to-do list?</h1><p class="note">Independent case study on public data. Not work for an employer, and not a launched product.</p></header>
 <nav class="tabs" aria-label="Documents"><a href="#case" aria-current=true>Case study</a><a href="#requirements">Requirements</a><a href="#decisions">Decisions</a></nav>
-<section class="doc" id="case"><h2 class="dt">Case study</h2><p><strong>Decision:</strong> ship the weekly list of items that need a planner first. Improve the forecast second. In this test the list was the bigger win.</p><div class="try" data-try="4"></div>
-<h2>The problem</h2>
-<p>Stores lose sales when shelves are empty and lose money when stockrooms are full. The usual AI pitch is a more accurate forecast. I wanted to know how much of that accuracy reaches the shelf, and where a planner's limited time matters most.</p>
+<section class="doc" id="case"><h2 class="dt">Case study</h2><p><strong>My call:</strong> build the to-do list first, but only if stores can get a top-up the next day. If the only way to act is the normal order, the list comes too late, and the money is better spent on the forecast.</p><div class="try" data-try="4"></div>
+<h2>Why I looked at this</h2>
+<p>Shops lose sales when shelves are empty, and they tie up money when the stockroom is full. The usual AI pitch is a more accurate forecast. I wanted to know how much of that accuracy reaches the shelf, and where a planner's limited time makes the biggest difference.</p>
 <h2>What I did</h2>
-<p>I used Walmart's public sales history from the <a rel="noopener" href="https://www.kaggle.com/c/m5-forecasting-accuracy">M5 competition</a>: daily unit sales for ten stores from 2011 to 2016. I took 5,000 random store items with steady sales, and compared three forecasts over 2015-11-20 to 2016-05-22: repeat last week, average the last four weeks, and a machine learning model using sales, price, calendar and season.</p>
-<p>I then simulated ordering. Every item is reviewed weekly, deliveries take three days, and unmet demand is lost.</p>
+<p>I used Walmart's public sales history from the <a rel="noopener" href="https://www.kaggle.com/c/m5-forecasting-accuracy">M5 competition</a>, which has daily sales for ten stores from 2011 to 2016. I took 5,000 random store items with steady sales and compared three forecasts between 20 November 2015 and 22 May 2016. One repeats last week. One averages the last four weeks. The third is a machine learning model that uses sales, price, calendar and season.</p>
+<p>Then I simulated the ordering. Every item is reviewed once a week, deliveries take three days, and a sale is lost if the shelf is empty.</p>
 <h2>What I found</h2>
-<p><strong>1. Machine learning was better, but not by much.</strong> Its error over the ten days each order must cover was 31.9% of sales, against 33.5% for the four-week average and 38.0% for repeating last week.</p>
-<p><strong>2. At the same service level it needed 5% less stock</strong> than the four-week average, with 3% of demand lost in both cases.</p>
-<figure class="chart"><figcaption><b>The better forecast helps, but only a little</b><span>Demand lost to empty shelves, 5,000 store items over 24 weeks</span></figcaption><p class="keys"><span class="k0">Machine learning</span><span class="k1">4-week average</span><span class="k2">Last week repeated</span></p><div class="plot"><span class="yt" style="top:100.0%">0%</span><span class="yt" style="top:75.0%">3%</span><span class="yt" style="top:50.0%">6%</span><span class="yt" style="top:25.0%">9%</span><span class="yt" style="top:0.0%">12%</span><span class="xt" style="left:0.0%">40</span><span class="xt" style="left:33.3%">70</span><span class="xt" style="left:66.7%">100</span><span class="xt" style="left:100.0%">130</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="grid" d="M0 100.00H100"/><path class="grid" d="M0 75.00H100"/><path class="grid" d="M0 50.00H100"/><path class="grid" d="M0 25.00H100"/><path class="grid" d="M0 0.00H100"/><path class="l2" d="M22.01 25.52L30.33 45.52L39.16 59.97L48.34 70.35L57.82 77.52L67.48 82.52L77.34 85.94L87.30 88.32L97.30 90.03L107.38 91.27L117.47 92.19"/><path class="l1" d="M9.40 17.59L16.78 36.21L24.53 50.27L32.55 60.98L40.77 68.97L49.16 74.93L57.68 79.35L66.29 82.68L74.96 85.22L83.67 87.14L92.43 88.58"/><path class="l0" d="M5.21 7.56L11.44 27.25L18.00 42.68L24.81 54.88L31.85 64.25L39.08 71.28L46.47 76.64L53.96 80.68L61.53 83.80L69.14 86.25L76.80 88.18"/></svg></div><p class="xl">Average stock held, thousand units</p></figure>
-<p><strong>3. Losses are concentrated.</strong> Only 4.6% of item-weeks lost any sales, and the worst 1% of item-weeks made up 70% of all lost units.</p>
-<p><strong>4. A simple list finds many of them in time.</strong> If a planner checks 250 of the 5,000 items each week, choosing those whose last week jumped above their usual level reaches 58% of the units about to be lost. Choosing the biggest sellers reaches 44%. A random list reaches 6%.</p>
-<figure class="chart"><figcaption><b>A planner checking 250 items a week can reach most of the loss</b><span>Share of next week&#x27;s lost units inside the list</span></figcaption><div class="brow"><span class="bn">Sales jumped versus usual</span><span class="bs"><span class="bl"><i class="c0" style="width:83.0%"></i><em>58%</em></span></span></div><div class="brow"><span class="bn">Biggest sellers</span><span class="bs"><span class="bl"><i class="c0" style="width:62.7%"></i><em>44%</em></span></span></div><div class="brow"><span class="bn">Ran short last week</span><span class="bs"><span class="bl"><i class="c0" style="width:57.7%"></i><em>40%</em></span></span></div><div class="brow"><span class="bn">Random 250</span><span class="bs"><span class="bl"><i class="c0" style="width:8.5%"></i><em>6%</em></span></span></div></figure>
+<p><strong>1. Machine learning was better, but not by much.</strong> Over the ten days that each order has to cover, its error was 31.9% of sales. The four-week average had 33.5%, and repeating last week had 38.0%.</p>
+<p><strong>2. That saved about 5% of stock.</strong> At the same service level, with 3% of demand lost, the machine learning model needed 5% less stock than the four-week average.</p>
+<figure class="chart"><figcaption><b>The better forecast helps, but only a little</b><span>Demand lost to empty shelves, 5,000 store items over 24 weeks</span></figcaption><p class="keys"><span class="k0">Machine learning</span><span class="k1">4-week average</span><span class="k2">Last week repeated</span></p><div class="plot"><span class="yt" style="top:100.0%">0%</span><span class="yt" style="top:75.0%">3%</span><span class="yt" style="top:50.0%">6%</span><span class="yt" style="top:25.0%">9%</span><span class="yt" style="top:0.0%">12%</span><span class="xt" style="left:0.0%">40</span><span class="xt" style="left:33.3%">70</span><span class="xt" style="left:66.7%">100</span><span class="xt" style="left:100.0%">130</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="grid" d="M0 100.00H100"/><path class="grid" d="M0 75.00H100"/><path class="grid" d="M0 50.00H100"/><path class="grid" d="M0 25.00H100"/><path class="grid" d="M0 0.00H100"/><path class="l2" d="M22.01 25.52L30.33 45.52L39.16 59.97L48.34 70.35L57.82 77.52L67.48 82.52L77.34 85.94L87.30 88.32L97.30 90.03"/><path class="l1" d="M9.40 17.59L16.78 36.21L24.53 50.27L32.55 60.98L40.77 68.97L49.16 74.93L57.68 79.35L66.29 82.68L74.96 85.22L83.67 87.14L92.43 88.58"/><path class="l0" d="M5.21 7.56L11.44 27.25L18.00 42.68L24.81 54.88L31.85 64.25L39.08 71.28L46.47 76.64L53.96 80.68L61.53 83.80L69.14 86.25L76.80 88.18"/></svg></div><p class="xl">Average stock held, thousand units</p></figure>
+<p><strong>3. The losses sit in a few places.</strong> Only 4.6% of item-weeks lost any sales. The worst 1% of item-weeks made up 70% of all the lost units.</p>
+<p><strong>4. Most losses happen before a new order can arrive.</strong> When the planner reviews on Monday, the next delivery is three days away. In the simulation, 88% of lost units were lost in those three days. So a list that only leads to a bigger order doesn't do much. It cut lost units by 17% and needed 8% more stock, which is what you'd get from holding a little more of everything.</p>
+<p><strong>5. With a next-day top-up, the list cut lost units almost in half.</strong> I let the planner send extra stock to 250 of the 5,000 items each week, to arrive the next day. Choosing the items that would run out before the next delivery cut lost units by 49%, with no rise in average stock. To get the same result from safety stock alone, you'd need to hold a third more of everything.</p>
+<figure class="chart"><figcaption><b>A next-day top-up for the right 250 items cuts losses in half</b><span>Fewer lost units, by how the 250 items are chosen each week</span></figcaption><div class="brow"><span class="bn">Runs out before the next delivery</span><span class="bs"><span class="bl"><i class="c0" style="width:81.2%"></i><em>49%</em></span></span></div><div class="brow"><span class="bn">Sales jumped versus usual</span><span class="bs"><span class="bl"><i class="c0" style="width:61.7%"></i><em>37%</em></span></span></div><div class="brow"><span class="bn">Biggest sellers</span><span class="bs"><span class="bl"><i class="c0" style="width:44.7%"></i><em>27%</em></span></span></div><div class="brow"><span class="bn">Random 250</span><span class="bs"><span class="bl"><i class="c0" style="width:3.5%"></i><em>2%</em></span></span></div></figure>
+<p><strong>6. The trip has to be worth it.</strong> For each item, the planner sends about 10 units and saves about 3 sales that would have been lost. If the trip costs more than the profit on 3 units, skip it. Best sellers that needed a top-up saved about 8 each, so a store with little time should start there.</p>
 <h2>What I would build</h2>
-<p>A Monday list of 250 items for each planner. Each row shows what changed, the suggested order, and the reason in one line. The planner accepts, edits or skips, and every edit is saved to improve the next list.</p>
-<h2>Limits</h2>
+<p>A Monday list of up to 250 items for each planner. Each row shows what changed, how many days of stock are left, and how much to send. The planner accepts it, edits it or skips it, and every edit is saved so the next list gets better.</p>
+<h2>What this can't tell you</h2>
 <ul>
-<li>Recorded sales are not true demand. If a shelf was empty in real life, the data shows zero.</li>
-<li>The ordering rules (weekly review, three days, no minimum order, no shelf limit) are mine, not Walmart's.</li>
-<li>"Reaches" means the item was on the list. It does not prove the planner would have fixed it.</li>
-<li>The machine learning model forecast 8.9% too low in the test period, after only 1.9% too low in the weeks before it. A live product needs a drift alarm.</li>
-<li>Competition winners built stronger models. Mine is a fair first version, not the best possible.</li>
+<li>It assumes the extra stock is close by, in a back room, another store or a warehouse. If it isn't, the list can't help.</li>
+<li>Recorded sales aren't the same as demand. If a shelf was empty in real life, the data just shows zero.</li>
+<li>The ordering rules are mine, not Walmart's. I didn't test ordering twice a week, which could also close the three-day gap.</li>
+<li>The machine learning model forecast 8.9% too low in the test period, after only 1.9% too low in the weeks before. A live product would need an alarm for that.</li>
+<li>The competition winners built stronger models. Mine is a fair first version.</li>
+<li>I ran it again on two other random sets of 5,000 items. The top-up list cut lost units by 49% both times.</li>
 </ul>
-<p>The M5 data belongs to its owners and is not included here. Download it from the competition page to run the code.</p></section><section class="doc" id="requirements" data-later><h2 class="dt">Requirements</h2><p>Targets below are proposals to be tested, not results.</p>
-<h2>Problem and user</h2>
-<p>A planner looks after thousands of store items and cannot review them all. The system reorders the calm ones well. The sudden ones are found after the shelf is empty.</p>
+<p>Researchers who studied the same Walmart data found <a rel="noopener" href="https://ideas.repec.org/a/for/ijafaa/y2023i68p40-44.html">something similar</a>. Better forecasts helped, but a better stock policy could help even more.</p>
+<p>The M5 data belongs to its owners, so it isn't included here. You can download it from the competition page to run the code.</p></section><section class="doc" id="requirements" data-later><h2 class="dt">Requirements</h2><p>The targets below are my proposals. Nobody has hit them yet.</p>
+<h2>The problem and who has it</h2>
+<p>A planner looks after thousands of items and can't check them all. The system reorders the calm ones well. The sudden ones are found after the shelf is already empty, when a normal order is too slow to help.</p>
 <p><strong>Main user:</strong> the planner. <strong>Second user:</strong> the store manager who sees the empty shelf.</p>
 <h2>Goals</h2>
 <table>
 <thead>
 <tr>
 <th>Goal</th>
-<th>Measure</th>
+<th>How we measure it</th>
 <th>In the simulation</th>
 <th>First target</th>
 </tr>
@@ -44,53 +48,59 @@
 <tbody>
 <tr><td data-l="
 
-Goal">Catch losses early</td><td data-l="Measure">Lost units on the list before they happen</td><td data-l="In the simulation">58% at 250 items a week</td><td data-l="First target">60%</td></tr>
+Goal">Fewer empty shelves</td><td data-l="How we measure it">Units lost, against the control stores</td><td data-l="In the simulation">49% lower with next-day top-ups</td><td data-l="First target">20% lower</td></tr>
 <tr><td data-l="
 
-Goal">Respect planner time</td><td data-l="Measure">Items to review a week</td><td data-l="In the simulation">250</td><td data-l="First target">250 or fewer</td></tr>
+Goal">Respect the planner's time</td><td data-l="How we measure it">Items to check in a week</td><td data-l="In the simulation">250</td><td data-l="First target">250 or fewer</td></tr>
 <tr><td data-l="
 
-Goal">Useful suggestions</td><td data-l="Measure">Suggestions accepted without edits</td><td data-l="In the simulation">Not measured</td><td data-l="First target">60%</td></tr>
+Goal">Trips worth making</td><td data-l="How we measure it">Units saved for each item topped up</td><td data-l="In the simulation">About 3</td><td data-l="First target">Enough to pay for the trip</td></tr>
 <tr><td data-l="
 
-Goal">No stock build-up</td><td data-l="Measure">Average stock against the control stores</td><td data-l="In the simulation">5% lower with the new forecast</td><td data-l="First target">No higher</td></tr>
+Goal">Useful suggestions</td><td data-l="How we measure it">Suggestions accepted without edits</td><td data-l="In the simulation">Not measured</td><td data-l="First target">60%</td></tr>
+<tr><td data-l="
+
+Goal">No stock build-up</td><td data-l="How we measure it">Average stock, against the control stores</td><td data-l="In the simulation">No change</td><td data-l="First target">No higher</td></tr>
 </tbody>
 </table>
-<p><strong>Not in the first release:</strong> price changes, promotions planning, supplier negotiation, new products with no history.</p>
+<p><strong>Not in the first release:</strong> price changes, planning promotions, negotiating with suppliers, new products with no history.</p>
 <h2>Requirements</h2>
 <table>
 <thead>
 <tr>
 <th>#</th>
 <th>The product must</th>
-<th>Done when</th>
+<th>It's done when</th>
 </tr>
 </thead>
 <tbody>
 <tr><td data-l="
 
-#">1</td><td data-l="The product must">Publish the list every Monday by 7 am</td><td data-l="Done when">Late lists fall back to last week's rule and say so</td></tr>
+#">1</td><td data-l="The product must">Publish the list every Monday by 7 am</td><td data-l="It&#x27;s done when">A late list uses last week's data and says so</td></tr>
 <tr><td data-l="
 
-#">2</td><td data-l="The product must">Rank by how unusual last week was</td><td data-l="Done when">The rule is visible, not hidden in a model</td></tr>
+#">2</td><td data-l="The product must">Rank by which items will run out before the next delivery</td><td data-l="It&#x27;s done when">It uses the stock count and the current pace of sales, and the planner can see both</td></tr>
 <tr><td data-l="
 
-#">3</td><td data-l="The product must">Explain each row in one line</td><td data-l="Done when">"Sold 48, usually 15. On hand covers 2 days."</td></tr>
+#">3</td><td data-l="The product must">Explain each row in one line</td><td data-l="It&#x27;s done when">"Sold 48, usually 15. Stock covers 2 days. Next delivery Thursday."</td></tr>
 <tr><td data-l="
 
-#">4</td><td data-l="The product must">Suggest an order and allow edits</td><td data-l="Done when">Edit takes one tap and asks for one of five reasons</td></tr>
+#">4</td><td data-l="The product must">Suggest a top-up and where to take it from</td><td data-l="It&#x27;s done when">It only suggests stock that is really there</td></tr>
 <tr><td data-l="
 
-#">5</td><td data-l="The product must">Order calm items without a person</td><td data-l="Done when">Only within set quantity and value limits</td></tr>
+#">5</td><td data-l="The product must">Let the planner edit</td><td data-l="It&#x27;s done when">An edit takes one tap and asks for one of five reasons</td></tr>
 <tr><td data-l="
 
-#">6</td><td data-l="The product must">Compare against a simple average</td><td data-l="Done when">Shown every month, so the model must keep earning its place</td></tr>
+#">6</td><td data-l="The product must">Order calm items without a person</td><td data-l="It&#x27;s done when">Only within set limits on quantity and value</td></tr>
 <tr><td data-l="
 
-#">7</td><td data-l="The product must">Raise an alarm when forecasts lean one way</td><td data-l="Done when">Triggers at 5% too high or low for two weeks</td></tr>
+#">7</td><td data-l="The product must">Compare the forecast with a simple average</td><td data-l="It&#x27;s done when">It's shown every month, so the model has to keep earning its place</td></tr>
+<tr><td data-l="
+
+#">8</td><td data-l="The product must">Raise an alarm when forecasts lean one way</td><td data-l="It&#x27;s done when">It goes off at 5% too high or too low for two weeks</td></tr>
 </tbody>
 </table>
-<h2>How it behaves</h2>
+<h2>What happens when</h2>
 <table>
 <thead>
 <tr>
@@ -101,63 +111,71 @@ Goal">No stock build-up</td><td data-l="Measure">Average stock against the contr
 <tbody>
 <tr><td data-l="
 
-Situation">Sales three times the usual</td><td data-l="What it does">Top of the list, larger order suggested</td></tr>
+Situation">An item sells three times the usual</td><td data-l="What it does">Goes to the top if stock won't last until the delivery</td></tr>
 <tr><td data-l="
 
-Situation">Sales fall to zero on a steady item</td><td data-l="What it does">Listed as "possible empty shelf or wrong count", asks the store to check</td></tr>
+Situation">A steady item suddenly sells zero</td><td data-l="What it does">Shows "possible empty shelf or wrong count" and asks the store to check</td></tr>
 <tr><td data-l="
 
-Situation">Planner cuts the suggestion</td><td data-l="What it does">Accepts it, saves the reason, does not argue</td></tr>
+Situation">No spare stock nearby</td><td data-l="What it does">Says so, and suggests a bigger normal order</td></tr>
 <tr><td data-l="
 
-Situation">Known event next week</td><td data-l="What it does">Shows last year's effect beside the suggestion</td></tr>
+Situation">The planner cuts the suggestion</td><td data-l="What it does">Accepts it and saves the reason</td></tr>
 <tr><td data-l="
 
-Situation">Item has no history</td><td data-l="What it does">Uses similar items and marks the row "low confidence"</td></tr>
+Situation">A known event is coming next week</td><td data-l="What it does">Shows last year's effect next to the suggestion</td></tr>
 <tr><td data-l="
 
-Situation">Data feed is late</td><td data-l="What it does">Holds automatic orders over the limit and tells the planner</td></tr>
+Situation">The item has no history</td><td data-l="What it does">Uses similar items and marks the row "low confidence"</td></tr>
+<tr><td data-l="
+
+Situation">The data arrives late</td><td data-l="What it does">Holds automatic orders over the limit and tells the planner</td></tr>
 </tbody>
 </table>
 <h2>Release plan</h2>
 <ol>
-<li><strong>Silent list</strong> for four weeks: compare it with what planners found themselves.</li>
-<li><strong>Two departments, half the stores,</strong> the other half as control.</li>
-<li><strong>Automatic orders for calm items</strong> once planners accept 60% unedited.</li>
-<li><strong>New forecast model,</strong> tested against the simple average in the same stores.</li>
+<li><strong>Silent list for four weeks.</strong> Compare it with what planners found on their own, and check that the stock counts can be trusted.</li>
+<li><strong>Next-day top-ups in two departments,</strong> in half the stores. The other half is the control.</li>
+<li><strong>Automatic orders for calm items,</strong> once planners accept 60% of suggestions without edits.</li>
+<li><strong>The new forecast model,</strong> tested against the simple average in the same stores.</li>
 </ol>
-<p><strong>Stop rule:</strong> pause automatic orders if stock in test stores rises more than 5% above control for two weeks.</p>
+<p><strong>When we stop:</strong> we pause top-ups if they save less than they cost for four weeks. We pause automatic orders if stock in the test stores goes more than 5% above the control stores for two weeks.</p>
 <h2>Risks</h2>
 <ul>
-<li><strong>The list chases noise.</strong> Drop rows whose jump is one large purchase.</li>
-<li><strong>Planners ignore it.</strong> Watch review rate weekly; sit with five planners before changing the ranking.</li>
-<li><strong>Zero sales hide real demand.</strong> Add on-hand counts before trusting low forecasts.</li>
+<li><strong>The stock count is wrong.</strong> The ranking depends on it, so step 1 checks it first.</li>
+<li><strong>The list chases noise.</strong> Leave out items where the jump was one big purchase.</li>
+<li><strong>Topping up one store empties another.</strong> Only move stock that the other store won't need before its own delivery.</li>
+<li><strong>Planners ignore it.</strong> Watch how much of the list gets checked, and sit with five planners before changing the ranking.</li>
 </ul></section><section class="doc" id="decisions" data-later><h2 class="dt">Decisions</h2><table>
 <thead>
 <tr>
 <th>Decision</th>
 <th>Options</th>
-<th>Choice and evidence</th>
-<th>What would change it</th>
+<th>What I chose and why</th>
+<th>What would change my mind</th>
 </tr>
 </thead>
 <tbody>
 <tr><td data-l="
 
-Decision">What ships first</td><td data-l="Options">Better forecast; planner list</td><td data-l="Choice and evidence">The list. It reaches 58% of losses at 5% of the work; the forecast saves 5% of stock</td><td data-l="What would change it">If planners already find these items</td></tr>
+Decision">What ships first</td><td data-l="Options">A better forecast, or a planner list</td><td data-l="What I chose and why">The list with next-day top-ups. It cut lost units by 49%, while the forecast saved 5% of stock</td><td data-l="What would change my mind">If stores can't move stock overnight. Then the forecast goes first</td></tr>
 <tr><td data-l="
 
-Decision">How to rank</td><td data-l="Options">Biggest sellers; ran short last week; sales jump</td><td data-l="Choice and evidence">Sales jump: 58% against 44% and 40%</td><td data-l="What would change it">Live on-hand data, which may rank better</td></tr>
+Decision">How the planner acts</td><td data-l="Options">A bigger normal order, or a next-day top-up</td><td data-l="What I chose and why">The top-up. A bigger order cut losses by 17% and needed 8% more stock</td><td data-l="What would change my mind">If deliveries come daily</td></tr>
 <tr><td data-l="
 
-Decision">Baseline</td><td data-l="Options">Last week; four-week average</td><td data-l="Choice and evidence">Four-week average. Beating a weak baseline proves little</td><td data-l="What would change it">A stronger rule already in use</td></tr>
+Decision">How to rank</td><td data-l="Options">Biggest sellers, sales jump, or running out</td><td data-l="What I chose and why">Running out before the next delivery. It cut losses by 49%, against 37% for sales jump and 27% for biggest sellers</td><td data-l="What would change my mind">If stock counts can't be trusted. Sales jump doesn't need them</td></tr>
 <tr><td data-l="
 
-Decision">How to choose the model</td><td data-l="Options">Best score in the test period; best score before it</td><td data-l="Choice and evidence">Before it. Choosing on test results would flatter the model</td><td data-l="What would change it">Nothing. This is a rule</td></tr>
+Decision">What to compare with</td><td data-l="Options">Last week, or a four-week average</td><td data-l="What I chose and why">The four-week average. Beating a weak rule proves very little</td><td data-l="What would change my mind">If a stronger rule is already in use</td></tr>
 <tr><td data-l="
 
-Decision">What to report</td><td data-l="Options">Forecast error; stock and lost sales</td><td data-l="Choice and evidence">Stock and lost sales. 5% less error is not a business result</td><td data-l="What would change it">Never error alone</td></tr>
+Decision">How to pick the model</td><td data-l="Options">Best score in the test period, or best score before it</td><td data-l="What I chose and why">Before it. Picking on test results would make the model look better than it is</td><td data-l="What would change my mind">Nothing. This is a rule</td></tr>
+<tr><td data-l="
+
+Decision">What to report</td><td data-l="Options">Forecast error, or stock and lost sales</td><td data-l="What I chose and why">Stock and lost sales. "5% less error" doesn't mean anything to a store</td><td data-l="What would change my mind">Never the error alone</td></tr>
 </tbody>
 </table>
-<h2>Why the list must be weekly</h2>
-<p>Losses move. Only 4.6% of item-weeks lose anything, and a different set of items is in trouble each week. A fixed list of "important items" goes stale, so the ranking runs again every Monday on last week's sales.</p></section><footer><p class="files">Check the work: <a href="analysis.py">analysis code</a>, <a href="results.json">all results</a></p><a class="next" data-open href="../shopmind/"><span>Next study</span>How much should a shopping agent do alone?</a></footer></article></main></body></html>
+<h2>The mistake I fixed</h2>
+<p>My first version said a list of items with a sudden jump in sales "reaches 58% of the units about to be lost", and that the list should ship first. The number was right, but the conclusion wasn't. It counted units that would be lost before any new order could arrive.</p>
+<p>When I counted only the units that a normal order could still save, that list reached 23%, and a plain list of biggest sellers reached 35%. So I tested what a planner can really do: order more, or move stock overnight. That's how the next-day top-up became part of the product.</p></section><footer><p class="files">Check the work: <a href="analysis.py">analysis code</a>, <a href="results.json">all results</a></p><a class="next" data-open href="../shopmind/"><span>Next study</span>How much should a shopping agent do alone?</a></footer></article></main></body></html>

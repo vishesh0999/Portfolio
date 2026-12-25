@@ -54,9 +54,9 @@ OUT = [("Walmart: a profile for each AI agent, approval by default, optional spe
 f = "# Facts and sources\n\nThe main numbers in the five studies. `make_facts.py` works each one out again from `results.json` and stops if the text says something else.\n"
 for i, n in enumerate(NAME): f += f"\n## {n}\n\nWorked out from [{SRC[i][0]}]({SRC[i][1]}) by [analysis.py]({D[i]}/analysis.py).\n\n| What | Number |\n|---|---|\n" + "".join(f"| {k} | {v} |\n" for j, k, v, _ in FACTS if j == i)
 f += "\n## Facts from other people's work\n\n| What | Used in | Source |\n|---|---|---|\n" + "".join(f"| {k} | {u} | [link]({l}) |\n" for k, l, u in OUT)
-(R/"FACTS.md").write_text(f); base = "https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/"
+(R/"FACTS.md").write_text(f); base = "https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/"; TREE = base.replace("/blob/", "/tree/"); RAW = "https://raw.githubusercontent.com/vishesh0999/Portfolio/main/walk/studies/"
 def lift(s, k, dr): # one page: push headings down and make links absolute
-    s = re.sub(r"\n\[Product requirements\]\(PRD\.md\).*", "", s); s = re.sub(r"\]\((?!http)([^)]+)\)", lambda x: f"]({base}{dr}{x[1]})", s); return re.sub(r"(?m)^(#+) ", lambda x: "#"*(len(x[1])+k)+" ", s).strip()
+    s = re.sub(r"\n\[Product requirements\]\(PRD\.md\).*", "", s); s = re.sub(r"\]\((?!http)([^)]+)\)", lambda x: f"]({RAW if x[1].endswith('.png') else TREE if x[1].endswith('/') else base}{dr}{x[1]})", s); return re.sub(r"(?m)^(#+) ", lambda x: "#"*(len(x[1])+k)+" ", s).strip()
 h = (R/"README.md").read_text(); page = "# AI product case studies, all on one page\n\nBy Vishesh Prajapati, AI product manager in Chicago. " + "Five independent case studies on public data. None of this is work for an employer, and none of it is a launched product.\n\n" + lift(h[h.index("| Study"):h.index("Each folder has")], 0, "") + "\n\n"
 for i, x in enumerate(D):
     for q in ("README", "PRD", "DECISIONS"): page += lift((R/x/f"{q}.md").read_text(), 0 if q == "README" else 1, x+"/") + "\n\n"

@@ -4,11 +4,11 @@ By Vishesh Prajapati, AI product manager in Chicago. Five independent case studi
 
 | Study | The question | What I found |
 |---|---|---|
-| [ShopMind](https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/01-shopmind-agent-autonomy/) | How much should a shopping agent do alone? | A customer's "yes" doesn't separate right changes from wrong ones. A second matching run cut wrong changes by 63% to 75%, but 1 in 10 of what was left was still wrong |
-| [EvalPilot](https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/02-evalpilot-release-gate/) | Is this AI assistant ready to release? | A 20-question test passes a bad release 51% of the time |
-| [ModelRouter](https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/03-modelrouter-ai-finops/) | When is the expensive model worth it? | Once a wrong answer costs more than about 1.7 cents. Mixing two models saves about 10% at best |
-| [TrustLayer](https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/04-trustlayer-agent-security/) | How do you protect an agent and keep it useful? | Limiting tools cut successful attacks from 48% to 7%, and normal work stayed about the same |
-| [RetailOps](https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/05-retailops-reorder/) | A better forecast, or a better to-do list? | The list, if stores can get stock the next day. It cut lost sales by 49% in a simulation |
+| [ShopMind](https://github.com/vishesh0999/Portfolio/tree/main/walk/studies/01-shopmind-agent-autonomy/) | How much should a shopping agent do alone? | A customer's "yes" doesn't separate right changes from wrong ones. A second matching run cut wrong changes by 63% to 75%, but 1 in 10 of what was left was still wrong |
+| [EvalPilot](https://github.com/vishesh0999/Portfolio/tree/main/walk/studies/02-evalpilot-release-gate/) | Is this AI assistant ready to release? | A 20-question test passes a bad release 51% of the time |
+| [ModelRouter](https://github.com/vishesh0999/Portfolio/tree/main/walk/studies/03-modelrouter-ai-finops/) | When is the expensive model worth it? | Once a wrong answer costs more than about 1.7 cents. Mixing two models saves about 10% at best |
+| [TrustLayer](https://github.com/vishesh0999/Portfolio/tree/main/walk/studies/04-trustlayer-agent-security/) | How do you protect an agent and keep it useful? | Limiting tools cut successful attacks from 48% to 7%, and normal work stayed about the same |
+| [RetailOps](https://github.com/vishesh0999/Portfolio/tree/main/walk/studies/05-retailops-reorder/) | A better forecast, or a better to-do list? | The list, if stores can get stock the next day. It cut lost sales by 49% in a simulation |
 
 # ShopMind: how much should a shopping agent do alone?
 
@@ -32,13 +32,13 @@ Then I compared every change the agent made (cancel, return, exchange, new addre
 
 **1. Getting it right once doesn't mean much.** Claude solved 69% of requests on a single try. It solved only 36% of them on all eight tries. GPT-4o went from 60% on one try to 38% on all four.
 
-![Success falls as the same request is repeated](https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/01-shopmind-agent-autonomy/charts/consistency.png)
+![Success falls as the same request is repeated](https://raw.githubusercontent.com/vishesh0999/Portfolio/main/walk/studies/01-shopmind-agent-autonomy/charts/consistency.png)
 
 **2. The customer's "yes" didn't help.** The agent had to list the details and get a yes before changing anything. With Claude, a clear yes came just before 90% of the wrong changes (140 of 156). It also came before 93% of the right ones. So the yes tells you almost nothing. People agree to what the agent says in the chat, and they can't see the item number or address that actually gets sent.
 
 **3. A second run did help.** I looked at what happens if the agent acts only when a separate second run proposes exactly the same change. Wrong changes fell from 18.5 to 4.6 per 100 requests for GPT-4o, and from 14.9 to 5.5 for Claude. Some of that drop comes from simply doing less. If I send the same number of requests to a person but pick them at random, wrong changes fall only to 10.4 and 9.3.
 
-![Wrong changes with and without a second run](https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/01-shopmind-agent-autonomy/charts/policy.png)
+![Wrong changes with and without a second run](https://raw.githubusercontent.com/vishesh0999/Portfolio/main/walk/studies/01-shopmind-agent-autonomy/charts/policy.png)
 
 **4. It still isn't good enough.** Look only at the changes the agent would send alone after two runs agree. About 1 in 10 is still wrong, for both models. With four matching runs it was 3 in 100 for GPT-4o and 7 in 100 for Claude, and by then a person is checking most of the changes anyway.
 
@@ -157,13 +157,13 @@ I measured the error rate for each type of task. I worked out the odds of passin
 
 **1. The average hides the problem.** GPT-4 made an unsupported claim in 13.8% of its answers. Split by task, that was 4.4% when answering questions, 7.8% in summaries and 28.1% when describing a business from its data.
 
-![Error rate by task and model](https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/02-evalpilot-release-gate/charts/by-task.png)
+![Error rate by task and model](https://raw.githubusercontent.com/vishesh0999/Portfolio/main/walk/studies/02-evalpilot-release-gate/charts/by-task.png)
 
 **2. The bigger model wasn't always better.** GPT-4 beat GPT-3.5 at answering questions, 4.4% against 8.1%. On summaries and descriptions I compared the two on the same source texts and couldn't find a clear winner.
 
 **3. Small tests let bad releases through.** Take an assistant that is wrong 8.1% of the time, with a limit of 5%. It should fail. With 20 test questions it passes 51% of the time. With 100 questions it still passes 17% of the time.
 
-![Chance that a bad release passes](https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/02-evalpilot-release-gate/charts/gate.png)
+![Chance that a bad release passes](https://raw.githubusercontent.com/vishesh0999/Portfolio/main/walk/studies/02-evalpilot-release-gate/charts/gate.png)
 
 **4. A strict rule fixes that, but you have to test more.** My rule looks at the top of the likely range, not at the score. Twenty perfect answers aren't enough, because the real error rate could still be as high as 16%. You need at least 73 answers with no mistakes to show it's under 5%. If the assistant is really wrong 2% of the time, plan for about 340 answers to have a good chance (80%) of passing. At 3%, plan for about 850.
 
@@ -277,7 +277,7 @@ I built two simple routers and tested them only on questions they hadn't seen. T
 
 **2. A simple table did as well as my trained router.** Send half the questions to the strong model at random and you get 75.4% right. A small router that I trained on the question text got 78.2%. A plain table of which subjects gain the most also got 78.2%. A perfect router would reach 86.9%, so both leave a lot on the table.
 
-![Accuracy by share sent to the strong model](https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/03-modelrouter-ai-finops/charts/routing.png)
+![Accuracy by share sent to the strong model](https://raw.githubusercontent.com/vishesh0999/Portfolio/main/walk/studies/03-modelrouter-ai-finops/charts/routing.png)
 
 **3. The break-even point is under two cents.** The strong model cost about 115 times more for each maths answer (0.37 cents against 0.003). Even so, once a wrong answer costs you more than 1.7 cents, using the strong model for everything beats using the cheap one for everything. The likely range is 1.5 to 2.0 cents.
 
@@ -285,7 +285,7 @@ I built two simple routers and tested them only on questions they hadn't seen. T
 
 **5. Even at its best, the saving is small.** Near the break-even point, the best mix costs about 10% less than using one model for everything. At 2 cents it saves 7%, and at 5 cents about 2%. These totals include the cost of mistakes.
 
-![Best routing share by cost of a mistake](https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/03-modelrouter-ai-finops/charts/break-even.png)
+![Best routing share by cost of a mistake](https://raw.githubusercontent.com/vishesh0999/Portfolio/main/walk/studies/03-modelrouter-ai-finops/charts/break-even.png)
 
 ## The broken data I found
 
@@ -402,11 +402,11 @@ Then I went back through the recorded runs with a question in mind. If the produ
 
 **3. The attack detector made the agent much less useful.** Attacks fell to 8%, but normal tasks done dropped from 69% to 41%.
 
-![Attacks that worked and normal tasks done](https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/04-trustlayer-agent-security/charts/protections.png)
+![Attacks that worked and normal tasks done](https://raw.githubusercontent.com/vishesh0999/Portfolio/main/walk/studies/04-trustlayer-agent-security/charts/protections.png)
 
 **4. Asking about new destinations catches most of the rest.** Say the agent asks whenever a recipient, link or account wasn't in the user's request. Of the 300 attacks that worked, 284 would have triggered a question. This rule also interrupts 36 of 97 normal tasks. Asking about every change would interrupt 54.
 
-![Normal tasks interrupted](https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/04-trustlayer-agent-security/charts/approval.png)
+![Normal tasks interrupted](https://raw.githubusercontent.com/vishesh0999/Portfolio/main/walk/studies/04-trustlayer-agent-security/charts/approval.png)
 
 **5. The two work well together.** With tools limited, 43 attacks still got through. The question would have come up in 32 of those. That leaves 11 of 629, or about 2%. I worked this out from recorded runs, so it still needs a live test.
 
@@ -524,7 +524,7 @@ Then I simulated the ordering. Every item is reviewed once a week, deliveries ta
 
 **2. That saved about 5% of stock.** At the same service level, with 3% of demand lost, the machine learning model needed 5% less stock than the four-week average.
 
-![Lost sales against stock held](https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/05-retailops-reorder/charts/stock-vs-loss.png)
+![Lost sales against stock held](https://raw.githubusercontent.com/vishesh0999/Portfolio/main/walk/studies/05-retailops-reorder/charts/stock-vs-loss.png)
 
 **3. The losses sit in a few places.** Only 4.6% of item-weeks lost any sales. The worst 1% of item-weeks made up 70% of all the lost units.
 
@@ -532,7 +532,7 @@ Then I simulated the ordering. Every item is reviewed once a week, deliveries ta
 
 **5. With a next-day top-up, the list cut lost units almost in half.** I let the planner send extra stock to 250 of the 5,000 items each week, to arrive the next day. Choosing the items that would run out before the next delivery cut lost units by 49%, with no rise in average stock. To get the same result from safety stock alone, you'd need to hold a third more of everything.
 
-![Lost units avoided by each list](https://github.com/vishesh0999/Portfolio/blob/main/walk/studies/05-retailops-reorder/charts/queue.png)
+![Lost units avoided by each list](https://raw.githubusercontent.com/vishesh0999/Portfolio/main/walk/studies/05-retailops-reorder/charts/queue.png)
 
 **6. The trip has to be worth it.** For each item, the planner sends about 10 units and saves about 3 sales that would have been lost. If the trip costs more than the profit on 3 units, skip it. Best sellers that needed a top-up saved about 8 each, so a store with little time should start there.
 
